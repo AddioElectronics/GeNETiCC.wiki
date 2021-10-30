@@ -10,6 +10,8 @@ GeNETiC is a C library, which includes a collection of macros, functions and typ
 
 * [Guides](#Guides)
 
+* [Data Types](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/Types)
+
 ## API Reference
 
 * [Array](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/API-Array)
