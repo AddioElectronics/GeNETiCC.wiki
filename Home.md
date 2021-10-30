@@ -6,7 +6,7 @@ GeNETiC is a C library, which includes a collection of macros, functions and typ
 
 ## Table of Contents
 
-* [API Reference](#API Reference)
+* [API Reference](#API)
 
 * [Guides](#Guides)
 
