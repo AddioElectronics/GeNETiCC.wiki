@@ -21,3 +21,5 @@ GeNETiC is a C library, which includes a collection of macros, functions and typ
 * [DMA](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/API-DMA)
 
 ## Guides
+
+[Configuring DMA for a new system](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/DMA)
