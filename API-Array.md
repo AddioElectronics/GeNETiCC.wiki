@@ -768,7 +768,7 @@ int* addr = Array_SelectPointer(array, predicate, 4, 6);		//Result = (Pointer to
 Retrieves the index to the first value in the array that matches the predicate.
 
 **Overloads**
-*	Array_SelectArgs(array, predicate, arg_count, ...)
+*	Array_SelectArgs(array, predicate, length, arg_count, ...)
 
 **Parameters**
 
@@ -791,6 +791,12 @@ Retrieves the index to the first value in the array that matches the predicate.
 <td>PREDICATE_ARGS</td>
 <td>No</td>
 <td>A function pointer of type PREDICATE_ARGS.</td>
+</tr>
+<tr>
+<td>length</td>
+<td>unsigned int</td>
+<td>Yes</td>
+<td>The length of the array, or how many elements to enumerate.</td>
 </tr>
 <tr>
 <td>arg_count</td>
@@ -820,7 +826,7 @@ bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 }
 
 uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-int index = Array_SelectArgs(array, predicate, 2, 3, 4);	//Result = 6
+int index = Array_SelectArgs(array, predicate_args, 10, 2, 3, 4);	//Result = 6
 
 ```
 
@@ -832,6 +838,8 @@ Retrieves the index to the first value in the array that matches the predicate.
 
 **Overloads**
 *	Array_SelectVargs(array, predicate, arg_count, ap)
+*	Array_SelectVargs(array, predicate, arg_count, ap, length)
+*	Array_SelectVargs(array, predicate, arg_count, ap, length, start)
 
 **Parameters**
 
@@ -867,6 +875,18 @@ Retrieves the index to the first value in the array that matches the predicate.
 <td>Yes</td>
 <td>The variadic arguments.</td>
 </tr>
+<tr>
+<td>length</td>
+<td>unsigned int</td>
+<td>Yes</td>
+<td>The length of the array, or how many elements to enumerate.</td>
+</tr>
+<tr>
+<td>start</td>
+<td>index_t</td>
+<td>Yes</td>
+<td>The index to start at.</td>
+</tr>
 </table>
 
 **Returns**
@@ -889,7 +909,7 @@ int example(int arg_count, ...)
 	va_start(ap, arg_count);
 	
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-	return Array_SelectVargs(array, predicate, arg_count, ap);	
+	return Array_SelectVargs(array, predicate_args, arg_count, ap);	
 }
 
 void main()
@@ -907,7 +927,7 @@ void main()
 Retrieves a pointer to the first value in the array that matches the predicate.
 
 **Overloads**
-*	Array_SelectPointerArgs(array, predicate, arg_count, ...)
+*	Array_SelectPointerArgs(array, predicate, length, arg_count, ...)
 
 **Parameters**
 
@@ -930,6 +950,12 @@ Retrieves a pointer to the first value in the array that matches the predicate.
 <td>PREDICATE_ARGS</td>
 <td>No</td>
 <td>A function pointer of type PREDICATE_ARGS.</td>
+</tr>
+<tr>
+<td>length</td>
+<td>unsigned int</td>
+<td>Yes</td>
+<td>The length of the array, or how many elements to enumerate.</td>
 </tr>
 <tr>
 <td>arg_count</td>
@@ -959,7 +985,7 @@ bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 }
 
 int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-int* addr = Array_SelectPointerArgs(array, predicate, 2, 3, 4);	//Result = (Pointer to index 6)
+int* addr = Array_SelectPointerArgs(array, predicate, 10, 2, 3, 4);	//Result = (Pointer to index 6)
 
 ```
 
@@ -1006,6 +1032,18 @@ Retrieves a pointer to the first value in the array that matches the predicate.
 <td>Yes</td>
 <td>The variadic arguments.</td>
 </tr>
+<tr>
+<td>length</td>
+<td>unsigned int</td>
+<td>Yes</td>
+<td>The length of the array, or how many elements to enumerate.</td>
+</tr>
+<tr>
+<td>start</td>
+<td>index_t</td>
+<td>Yes</td>
+<td>The index to start at.</td>
+</tr>
 </table>
 
 **Returns**
@@ -1028,7 +1066,7 @@ int* example(int arg_count, ...)
 	va_start(ap, arg_count);
 	
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-	return Array_SelectVargs(array, predicate, arg_count, ap);	
+	return Array_SelectVargs(array, predicate_args, arg_count, ap);	
 }
 
 void main()
