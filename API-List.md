@@ -26,13 +26,35 @@
 
 **Macros**
 
-* [List_Delete](#List_Delete)
-* [List_Delete](#List_Delete)
-* [List_Delete](#List_Delete)
-* [List_Delete](#List_Delete)
-* [List_Delete](#List_Delete)
+* [List_Contains](#List_Contains)
+* [List_IndexOf](#List_IndexOf)
+* [List_LastIndexOf](#List_LastIndexOf)
+* [List_ValueCount](#List_ValueCount)
+* [List_Max](#List_Max)
+* [List_Max_Val](#List_Max_Val)
+* [List_Min](#List_Min)
+* [List_Min_Val](#List_Min_Val)
+* [List_Sum](#List_Sum)
+* [List_Average](#List_Average)
+* [List_ForEach](#List_ForEach)
+* [List_All](#List_All)
+* [List_Any](#List_Any)
+* [List_Select](#List_Select)
+* [List_SelectArgs](#List_SelectArgs)
+* [List_SelectVargs](#List_SelectVargs)
+* [List_SelectPointer](#List_SelectPointer)
+* [List_SelectPointerArgs](#List_SelectPointerArgs)
+* [List_SelectPointerVargs](#List_SelectPointerVargs)
 
 **Unsafe Macros**
+
+_**Coming soon**_
+
+**Internal Functions**
+
+_**Coming soon**_
+
+## Macros (Main usage)
 
 ### new_List
 
