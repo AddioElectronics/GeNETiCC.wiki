@@ -336,9 +336,9 @@ The index of the largest value in the array.
 **Example**
 ```
 uint32_t array[8] = {1, 2, 3, 4, 1, 2, 3, 4};
-int index = Array_Max(array);			//Result = 7
-int index = Array_Max(array, 8);		//Result = 7
-int index = Array_Max(array, 3, 3);		//Result = 3
+int index = Array_Max(array);			//Result = 3
+int index = Array_Max(array, 8);		//Result = 3
+int index = Array_Max(array, 4, 4);		//Result = 7
 ```
 
 ***
@@ -454,7 +454,7 @@ The index of the smallest value in the array.
 **Example**
 ```
 uint32_t array[8] = {1, 2, 3, 4, 1, 2, 3, 4};
-int index = Array_Min(array);		        //Result = 4
+int index = Array_Min(array);		        //Result = 0
 int index = Array_Min(array, 4);		//Result = 0
 int index = Array_Min(array, 4, 3);		//Result = 4
 ```
@@ -512,9 +512,9 @@ The value of the smallest value in the array.
 ```
 int iarray[8] = {1, 2, -3, 4, 1, 2, 3, 4};
 
-int result = Array_Min_Val(iarray);		//Result = 2
-int result = Array_Min_Val(iarray, 8);		//Result = 2
-int result = Array_Min_Val(iarray, 4, 3);	//Result = 4
+int result = Array_Min_Val(iarray);		//Result = -3
+int result = Array_Min_Val(iarray, 8);		//Result = -3
+int result = Array_Min_Val(iarray, 4, 3);	//Result = 1
 
 float farray[8] = {1, 2, -3, 4.5f, 1, 2, 3, 4};
 float result = Array_Min_Val(farray);		//Result = -3
