@@ -31,7 +31,7 @@ bool geneticc_dma_register_transfer(geneticc_dma_transfer_t* transfer)
 </tr>
 <tr>
 <td>transfer</td>
-<td>[geneticc_dma_transfer_t*](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/DMA#geneticc_dma_transfer_t)</td>
+<td>geneticc_dma_transfer_t*</td>
 <td>Contains data used to keep track of completed transfers, and a list of sub-transfers which contain data to configure the DMA engine.</td>
 </tr>
 </table>
