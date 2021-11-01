@@ -77,8 +77,20 @@
 * [List_Add](#List_Add)
 * [List_PrependRange](#List_PrependRange)
 * [List_PrependList](#List_PrependList)
-* [List_PrependRange](#List_PrependRange)
-* [List_PrependRange](#List_PrependRange)
+* [List_Prepend](#List_Prepend)
+* [List_RemoveRange](#List_RemoveRange)
+* [List_RemoveAt](#List_RemoveAt)
+* [List_Remove](#List_Remove)
+* [List_RemoveAll](#List_RemoveAll)
+* [List_RemoveMatch](#List_RemoveMatch)
+* [List_RemoveAllMatching](#List_RemoveAllMatching)
+* [List_RemoveMatch_Vargs](#List_RemoveMatch_Vargs)
+* [List_RemoveAllMatching_Vargs](#List_RemoveAllMatching_Vargs)
+* [List_RemoveMatch_Args](#List_RemoveMatch_Args)
+* [List_RemoveAllMatching_Args](#List_RemoveAllMatching_Args)
+* [List_Reverse](#List_Reverse)
+* [List_ConvertTo](#List_ConvertTo)
+
 
 _**Coming soon**_
 
