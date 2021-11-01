@@ -1,5 +1,6 @@
 # List
-**Macros**
+
+**Initialization Macros**
 
 * [new_List](#new_List)
 * [List_Init](#List_Init)
@@ -7,22 +8,29 @@
 * [Array_CopyTo_List](#Array_CopyTo_List)
 * [Array_Init_List](#Array_Init_List)
 * [Array_CopyInit_List](#Array_CopyInit_List)
+* [List_Delete](#List_Delete)
+
+**Get/Set Macros**
+
+* [List_Array](#List_Array)
+* [List_Get](#List_Get)
+* [List_Get_Std](#List_Get_Std)
+* [List_Set](#List_Set)
+* [List_Val](#List_Val)
+
+**Size and Capacity Macros**
+
 * [List_Capacity](#List_Capacity)
 * [List_Get_CapacitySize](#List_Get_CapacitySize)
 * [List_Set_Capacity](#List_Set_Capacity)
 * [List_Get_Capacity](#List_Get_Capacity)
 * [List_Size](#List_Size)
 * [List_Count](#List_Count)
-* [List_Array](#List_Array)
-* [List_Get](#List_Get)
-* [List_Get_Std](#List_Get_Std)
-* [List_Set](#List_Set)
-* [List_Val](#List_Val)
 * [List_Realign](#List_Realign)
 * [List_TrimExcess](#List_TrimExcess)
 * [List_AdjustHead](#List_AdjustHead)
 * [List_AdjustTail](#List_AdjustTail)
-* [List_Delete](#List_Delete)
+
 
 **Macros**
 
@@ -46,7 +54,10 @@
 * [List_SelectPointerArgs](#List_SelectPointerArgs)
 * [List_SelectPointerVargs](#List_SelectPointerVargs)
 
+
 **Unsafe Macros**
+
+`Unsafe macros use malloc internally`
 
 _**Coming soon**_
 
@@ -54,7 +65,7 @@ _**Coming soon**_
 
 _**Coming soon**_
 
-## Macros (Main usage)
+## Initialization Macros
 
 ### new_List
 
@@ -125,7 +136,7 @@ Properly initializes a list_t.
 </tr>
 <tr>
 <td>elem_size</td>
-<td>Any</td>
+<td>element_size_t</td>
 <td>No</td>
 <td>How many bytes one element equals.</td>
 </tr>
@@ -176,13 +187,13 @@ Initializes a list from an already existing array.
 </tr>
 <tr>
 <td>length</td>
-<td>uint32_t</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The length of the array.</td>
 </tr>
 <tr>
 <td>populated_length</td>
-<td>uint32_t</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The amount of elements currently in the array.</td>
 </tr>
@@ -222,9 +233,9 @@ Allocates and Initializes a list from an already existing array.
 Copies the array into a new block of memory. (Use Array_To_list to use the same array)
 
 **Prototypes/Overloads**
-*	Array_To_List(array)
-*	Array_To_List(array, length)
-*	Array_To_List(array, length, populated_length)
+*	Array_CopyTo_List(array)
+*	Array_CopyTo_List(array, length)
+*	Array_CopyTo_List(array, length, populated_length)
 
 **Parameters**
 
@@ -243,13 +254,13 @@ Copies the array into a new block of memory. (Use Array_To_list to use the same 
 </tr>
 <tr>
 <td>length</td>
-<td>uint32_t</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The length of the array.</td>
 </tr>
 <tr>
 <td>populated_length</td>
-<td>uint32_t</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The amount of elements currently in the array.</td>
 </tr>
@@ -308,22 +319,22 @@ Initializes a list from an already existing array.
 <td>Pointer to the start of the array.</td>
 </tr>
 <tr>
-<td>*out_list</td>
-<td>list_t*</td>
-<td>No</td>
-<td>Pointer to the list_t you are initializing..</td>
-</tr>
-<tr>
 <td>length</td>
-<td>uint32_t</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The length of the array.</td>
 </tr>
 <tr>
 <td>populated_length</td>
-<td>uint32_t</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The amount of elements currently in the array.</td>
+</tr>
+<tr>
+<td>*out_list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list_t you are initializing..</td>
 </tr>
 </table>
 
@@ -364,7 +375,7 @@ size_t size= List_Size(list);                                 //Returns 5
 
 ### Array_CopyInit_List
 
-Allocates and tnitializes a list, and then copies an already existing array to the list.
+Allocates and initializes a list, and then copies an already existing array to the list.
 
 **Prototypes/Overloads**
 *	Array_CopyInit_List(array, out_list)
@@ -387,22 +398,22 @@ Allocates and tnitializes a list, and then copies an already existing array to t
 <td>Pointer to the start of the array.</td>
 </tr>
 <tr>
-<td>*out_list</td>
-<td>list_t*</td>
-<td>No</td>
-<td>Pointer to the list_t you are initializing..</td>
-</tr>
-<tr>
 <td>length</td>
-<td>uint32_t</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The length of the array.</td>
 </tr>
 <tr>
 <td>populated_length</td>
-<td>uint32_t</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The amount of elements currently in the array.</td>
+</tr>
+<tr>
+<td>*out_list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list_t you are initializing..</td>
 </tr>
 </table>
 
@@ -435,6 +446,369 @@ size_t size= List_Size(list);                                 //Returns 20
 ```
 
 ***
+
+### List_Delete
+
+Frees the list and its internal array from memory.
+
+
+**Prototypes/Overloads**
+*	List_Delete(list)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+</table>
+
+**Returns**
+
+`void`
+
+**Example**
+```
+char array[5] = {1, 2, 3, 4, 5};
+
+LIST_PTR list = Array_CopyTo_List(&array);
+
+/*
+Do stuff with the list.
+*/
+
+//Free the internal array, and the list.
+List_Delete(list);
+
+```
+
+**Get/Set Macros**
+
+### List_Array
+
+Gets a pointer aligned to the first element in the array.
+
+**Prototypes/Overloads**
+*	List_Array(list)
+
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+</table>
+
+**Returns**
+
+`ARRAY_PTR`
+
+Returns a pointer to the first element in the internal array.
+
+Is equal to list->array + list->tail;
+
+**Example**
+```
+char array[5] = {1, 2, 3, 4, 5};
+
+LIST_PTR list = Array_To_List(&array);
+
+//Remove the first 2 elements from the list.
+List_RemoveRange(list, 0, 2); //list->array = {0, 0, 3, 4, 5} | First element = [2]
+
+//list->array[0] = 1;           does not set the first item.
+//list->array[list->tail] = 1   does set the first item, but is an annoyance.
+
+List_Array(list)[0] = 1;        //So instead we can use List_Array(list) | list->array = {0, 0, 1, 4, 5}
+
+```
+
+### Remarks
+
+List_Array allows you to set a specific index in the array using [].
+
+When tail is greater than 0, the first element in the array is not [0],
+and doing `list->array[0] = 1;` will not set the first item.
+To set the first item you would have to do list->array[list->tail];
+List_Array does that for you, so setting the first item would look like `List_Array(list)[0] = 1;`
+
+***
+
+### List_Get
+
+Moves the tail, changing the size of the internal array.
+
+
+**Prototypes/Overloads**
+*	List_Get(list)
+
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+</table>
+
+**Returns**
+
+`ELEMENT_PTR`
+
+Pointer to the element at the index, or null if the index was out of range.
+
+**Example**
+```
+char array[5] = {1, 2, 3, 4, 5};
+
+LIST_PTR list = Array_To_List(&array);
+
+List_AdjustTail(list, 2, true);    //List->array = {0, 0, 3, 4, 5}
+
+char* element = List_Get(list, 0); //Returns pointer to index 0, which is the 3.
+
+```
+
+### Remarks
+
+`Positive value will remove values, negative will add values.`
+
+~~`Nothing will happen if the tail will be less than zero, or greater than the head.`~~
+
+`An error state will be reached if the tail is less than zero, or greater than the head`
+
+***
+
+### List_Get_Std
+
+`Standard value types only`
+
+Gets a value which resides at the specified index in the list.
+
+
+**Prototypes/Overloads**
+*	List_Get_Std(list, index, type)
+
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list. `Can only be holding a standard data type.`</td>
+</tr>
+<tr>
+<td>index</td>
+<td>index_t</td>
+<td>No</td>
+<td>Index of the value</td>
+</tr>
+<tr>
+<td>type</td>
+<td>Any Standard Value</td>
+<td>No</td>
+<td>Any value which is equal to the list'sdata type. This is used to do a generic cast in a macro.</td>
+</tr>
+</table>
+
+**Returns**
+
+`Any Standard Data Type`
+
+The value residing at the index.
+
+**Example**
+```
+char array[5] = {1, 2, 3, 4, 5};
+
+LIST_PTR list = Array_To_List(&array);
+
+List_AdjustTail(list, 2, true);    //List->array = {0, 0, 3, 4, 5}
+
+char value = List_Get_Std(list, 0, value); //Returns 3. *Value is passed as the third argument to get the type to cast to.
+
+```
+
+### Remarks
+
+`Positive value will remove values, negative will add values.`
+
+~~`Nothing will happen if the tail will be less than zero, or greater than the head.`~~
+
+`An error state will be reached if the tail is less than zero, or greater than the head`
+
+***
+
+### List_Set
+
+Sets the element at the index to the value.
+
+**Prototypes/Overloads**
+*	List_Set(list, value, index)
+
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list. `Can only be holding a standard data type.`</td>
+</tr>
+<tr>
+<td>value</td>
+<td>A value or pointer to a value.</td>
+<td>No</td>
+<td>The value to set.</td>
+</tr>
+<td>index</td>
+<td>index_t</td>
+<td>No</td>
+<td>Index of the element to set.</td>
+</tr>
+<tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True if the value was set, or null if the index was out of range.
+
+**Example**
+```
+char array[5] = {1, 2, 3, 4, 5};
+
+LIST_PTR list = Array_To_List(&array);
+
+List_Set(list, 0, 2); //Result = {1, 2, 0, 4, 5}
+
+```
+
+***
+
+### List_Val
+
+`Note: The 2 overloads do completely different things. One will set a value, and the other gets a value.`
+
+Either gets a value from the index, or sets the value at the index.
+
+**Prototypes/Overloads**
+*	ELEMENT_PTR	        List_Val(list, index) 'Gets a pointer to the value at the index'
+*	bool			List_Val(list, value, index) `Sets the value at the index`
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>index</td>
+<td>index_t</td>
+<td>No/td>
+<td>The index of the value to get or set.</td>
+</tr>
+<tr>
+<td>value</td>
+<td>Any Value or Pointer</td>
+<td>Yes/td>
+<td>The value to set. `Passing this parameter will set the value, omitting will get a pointer to the value.`</td>
+</tr>
+</table>
+
+**Returns**
+
+`ELEMENT_PTR`
+
+Pointer to the value at the specified index..
+
+_or_
+
+`bool`
+
+True if the capacity was able to bet set.
+
+False if the index was out of range.
+
+**Example**
+```
+char array = {1, 2, 3, 4, 5};
+LIST_PTR list = Array_To_List(&array);
+
+char* get = List_Val(list, 2);           //Result = pointer to index[2]
+char getV = *(char*)List_Val(list, 2);   //Result = 3
+
+List_Val(list, 0, 2);
+
+char getV = *(char*)List_Val(list, 2);   //Result = 0
+
+```
+
+***
+
+### Remarks
+
+`Positive value will remove values, negative will add values.`
+
+~~`Nothing will happen if the tail will be less than zero, or greater than the head.`~~
+
+`An error state will be reached if the tail is less than zero, or greater than the head`
+
+
+**Size and Capacity Macros**
 
 ### List_Capacity
 
@@ -684,321 +1058,7 @@ size = List_Count(list);                    //Returns 1
 
 ***
 
-### List_Array
 
-Gets a pointer aligned to the first element in the array.
-
-**Prototypes/Overloads**
-*	List_Array(list)
-
-
-**Parameters**
-
-<table>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Optional</th>
-<th>Description</th>
-</tr>
-<tr>
-<td>list</td>
-<td>list_t*</td>
-<td>No</td>
-<td>Pointer to the list.</td>
-</tr>
-</table>
-
-**Returns**
-
-`ARRAY_PTR`
-
-Returns a pointer to the first element in the internal array.
-
-Is equal to list->array + list->tail;
-
-**Example**
-```
-char array[5] = {1, 2, 3, 4, 5};
-
-LIST_PTR list = Array_To_List(&array);
-
-//Remove the first 2 elements from the list.
-List_RemoveRange(list, 0, 2); //list->array = {0, 0, 3, 4, 5} | First element = [2]
-
-//list->array[0] = 1;           does not set the first item.
-//list->array[list->tail] = 1   does set the first item, but is an annoyance.
-
-List_Array(list)[0] = 1;        //So instead we can use List_Array(list) | list->array = {0, 0, 1, 4, 5}
-
-```
-
-### Remarks
-
-List_Array allows you to set a specific index in the array using [].
-
-When tail is greater than 0, the first element in the array is not [0],
-and doing `list->array[0] = 1;` will not set the first item.
-To set the first item you would have to do list->array[list->tail];
-List_Array does that for you, so setting the first item would look like `List_Array(list)[0] = 1;`
-
-***
-
-### List_Get
-
-Moves the tail, changing the size of the internal array.
-
-
-**Prototypes/Overloads**
-*	List_Get(list)
-
-
-**Parameters**
-
-<table>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Optional</th>
-<th>Description</th>
-</tr>
-<tr>
-<td>list</td>
-<td>list_t*</td>
-<td>No</td>
-<td>Pointer to the list.</td>
-</tr>
-</table>
-
-**Returns**
-
-`ELEMENT_PTR`
-
-Pointer to the element at the index, or null if the index was out of range.
-
-**Example**
-```
-char array[5] = {1, 2, 3, 4, 5};
-
-LIST_PTR list = Array_To_List(&array);
-
-List_AdjustTail(list, 2, true);    //List->array = {0, 0, 3, 4, 5}
-
-char* element = List_Get(list, 0); //Returns pointer to index 0, which is the 3.
-
-```
-
-### Remarks
-
-`Positive value will remove values, negative will add values.`
-
-~~`Nothing will happen if the tail will be less than zero, or greater than the head.`~~
-
-`An error state will be reached if the tail is less than zero, or greater than the head`
-
-***
-
-### List_Get_Std
-
-`Standard value types only`
-
-Gets a value which resides at the specified index in the list.
-
-
-**Prototypes/Overloads**
-*	List_Get_Std(list, index, type)
-
-
-**Parameters**
-
-<table>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Optional</th>
-<th>Description</th>
-</tr>
-<tr>
-<td>list</td>
-<td>list_t*</td>
-<td>No</td>
-<td>Pointer to the list. `Can only be holding a standard data type.`</td>
-</tr>
-<tr>
-<td>index</td>
-<td>unsigned int</td>
-<td>No</td>
-<td>Index of the value</td>
-</tr>
-<tr>
-<td>type</td>
-<td>Any Standard Type</td>
-<td>No</td>
-<td>Any value which is equal to the list'sdata type. This is used to do a generic cast in a macro.</td>
-</tr>
-</table>
-
-**Returns**
-
-`Any Standard Data Type`
-
-The value residing at the index.
-
-**Example**
-```
-char array[5] = {1, 2, 3, 4, 5};
-
-LIST_PTR list = Array_To_List(&array);
-
-List_AdjustTail(list, 2, true);    //List->array = {0, 0, 3, 4, 5}
-
-char value = List_Get_Std(list, 0, value); //Returns 3. *Value is passed as the third argument to get the type to cast to.
-
-```
-
-### Remarks
-
-`Positive value will remove values, negative will add values.`
-
-~~`Nothing will happen if the tail will be less than zero, or greater than the head.`~~
-
-`An error state will be reached if the tail is less than zero, or greater than the head`
-
-***
-
-### List_Set
-
-Sets the element at the index to the value.
-
-**Prototypes/Overloads**
-*	List_Set(list, value, index)
-
-
-**Parameters**
-
-<table>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Optional</th>
-<th>Description</th>
-</tr>
-<tr>
-<td>list</td>
-<td>list_t*</td>
-<td>No</td>
-<td>Pointer to the list. `Can only be holding a standard data type.`</td>
-</tr>
-<tr>
-<td>value</td>
-<td>A value or pointer to a value.</td>
-<td>No</td>
-<td>The value to set.</td>
-</tr>
-<td>index</td>
-<td>unsigned int</td>
-<td>No</td>
-<td>Index of the element to set.</td>
-</tr>
-<tr>
-</table>
-
-**Returns**
-
-`bool`
-
-True if the value was set, or null if the index was out of range.
-
-**Example**
-```
-char array[5] = {1, 2, 3, 4, 5};
-
-LIST_PTR list = Array_To_List(&array);
-
-List_Set(list, 0, 2); //Result = {1, 2, 0, 4, 5}
-
-```
-
-***
-
-### List_Val
-
-`Note: The 2 overloads do completely different things. One will set a value, and the other gets a value.`
-
-Either gets a value from the index, or sets the value at the index.
-
-**Prototypes/Overloads**
-*	ELEMENT_PTR	        List_Val(list, index) 'Gets a pointer to the value at the index'
-*	bool			List_Val(list, value, index) `Sets the value at the index`
-
-**Parameters**
-
-<table>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Optional</th>
-<th>Description</th>
-</tr>
-<tr>
-<td>list</td>
-<td>list_t*</td>
-<td>No</td>
-<td>Pointer to the list.</td>
-</tr>
-<tr>
-<td>index</td>
-<td>index_t</td>
-<td>No/td>
-<td>The index of the value to get or set.</td>
-</tr>
-<tr>
-<td>value</td>
-<td>Any Value or Pointer</td>
-<td>Yes/td>
-<td>The value to set. `Passing this parameter will set the value, omitting will get a pointer to the value.`</td>
-</tr>
-</table>
-
-**Returns**
-
-`ELEMENT_PTR`
-
-Pointer to the value at the specified index..
-
-_or_
-
-`bool`
-
-True if the capacity was able to bet set.
-
-False if the index was out of range.
-
-**Example**
-```
-char array = {1, 2, 3, 4, 5};
-LIST_PTR list = Array_To_List(&array);
-
-char* get = List_Val(list, 2);           //Result = pointer to index[2]
-char getV = *(char*)List_Val(list, 2);   //Result = 3
-
-List_Val(list, 0, 2);
-
-char getV = *(char*)List_Val(list, 2);   //Result = 0
-
-```
-
-***
-
-### Remarks
-
-`Positive value will remove values, negative will add values.`
-
-~~`Nothing will happen if the tail will be less than zero, or greater than the head.`~~
-
-`An error state will be reached if the tail is less than zero, or greater than the head`
-
-***
 
 ### List_Realign
 
@@ -1254,51 +1314,7 @@ List_AdjustTail(list, -5);       //ERROR, out of range
 
 `An error state will be reached if the tail is less than zero, or greater than the head`
 
-***
 
-### List_Delete
-
-Frees the list and its internal array from memory.
-
-
-**Prototypes/Overloads**
-*	List_Delete(list)
-
-**Parameters**
-
-<table>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Optional</th>
-<th>Description</th>
-</tr>
-<tr>
-<td>list</td>
-<td>list_t*</td>
-<td>No</td>
-<td>Pointer to the list.</td>
-</tr>
-</table>
-
-**Returns**
-
-`void`
-
-**Example**
-```
-char array[5] = {1, 2, 3, 4, 5};
-
-LIST_PTR list = Array_CopyTo_List(&array);
-
-/*
-Do stuff with the list.
-*/
-
-//Free the internal array, and the list.
-List_Delete(list);
-
-```
 
 
 **Macros**
@@ -1310,8 +1326,8 @@ Searches n list for a value, and confirms its existence.
 
 **Prototypes/Overloads**
 *	List_Contains(list, value )
-*	List_Contains(list, value, start)
-*	List_Contains(list, value, start, length)
+*	List_Contains(list, value, index)
+*	List_Contains(list, value, index, length)
 
 **Parameters**
 
@@ -1335,7 +1351,7 @@ Searches n list for a value, and confirms its existence.
 <td>The value to search for</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The index to start searching at</td>
@@ -1398,14 +1414,14 @@ Search an list for a specific value, and returns the first index.
 <td>The value or pointer to the value to search for.</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The index to start searching at</td>
 </tr>
 <tr>
 <td>length</td>
-<td>unsigned int</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The amount of elements to search</td>
 </tr>
@@ -1436,8 +1452,8 @@ Searches an list from back to front for a value, and returns the index of the fi
 
 **Prototypes/Overloads**
 *	List_LastIndexOf(list, value)
-*	List_LastIndexOf(list, value, start)
-*	List_LastIndexOf(list, value, start, length)
+*	List_LastIndexOf(list, value, index)
+*	List_LastIndexOf(list, value, index, length)
 
 **Parameters**
 
@@ -1461,14 +1477,14 @@ Searches an list from back to front for a value, and returns the index of the fi
 <td>The value or pointer to the value to search for.</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The index to start searching at</td>
 </tr>
 <tr>
 <td>length</td>
-<td>unsigned int</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The amount of elements to search</td>
 </tr>
@@ -1500,8 +1516,8 @@ Counts how many times "value" is seen in the list.
 
 **Prototypes/Overloads**
 *	List_ValueCount(list, value)
-*	List_ValueCount(list, value, start)
-*	List_ValueCount(list, value, start, length)
+*	List_ValueCount(list, value, index)
+*	List_ValueCount(list, value, index, length)
 
 **Parameters**
 
@@ -1525,14 +1541,14 @@ Counts how many times "value" is seen in the list.
 <td>The value or pointer to the value to search for.</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The index to start searching at</td>
 </tr>
 <tr>
 <td>length</td>
-<td>unsigned int</td>
+<td>;ength_t</td>
 <td>Yes</td>
 <td>The amount of elements to search</td>
 </tr>
@@ -1564,8 +1580,8 @@ Searches an list for the largest value, and returns its index.
 
 **Prototypes/Overloads**
 *	List_Max(list)
-*	List_Max(list, start)
-*	List_Max(list, start, length)
+*	List_Max(list, index)
+*	List_Max(list, index, length)
 
 **Parameters**
 
@@ -1583,14 +1599,14 @@ Searches an list for the largest value, and returns its index.
 <td>Pointer to the list.</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The index to start searching at</td>
 </tr>
 <tr>
 <td>length</td>
-<td>unsigned int</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The amount of elements to search</td>
 </tr>
@@ -1622,8 +1638,8 @@ Searches an list for the largest value, and returns the value.
 
 **Prototypes/Overloads**
 *	List_Max_Val(list)
-*	List_Max_Val(list, start)
-*	List_Max_Val(list, start, length)
+*	List_Max_Val(list, index)
+*	List_Max_Val(list, index, length)
 
 **Parameters**
 
@@ -1641,14 +1657,14 @@ Searches an list for the largest value, and returns the value.
 <td>Pointer to the list.</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The index to start searching at</td>
 </tr>
 <tr>
 <td>length</td>
-<td>unsigned int</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The amount of elements to search</td>
 </tr>
@@ -1680,8 +1696,8 @@ Searches an list for the smallest value, and returns its index.
 
 **Prototypes/Overloads**
 *	List_Min(list)
-*	List_Min(list, start)
-*	List_Min(list, start, length)
+*	List_Min(list, index)
+*	List_Min(list, index, length)
 
 **Parameters**
 
@@ -1699,14 +1715,14 @@ Searches an list for the smallest value, and returns its index.
 <td>Pointer to the list.</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The index to start searching at</td>
 </tr>
 <tr>
 <td>length</td>
-<td>unsigned int</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The amount of elements to search</td>
 </tr>
@@ -1738,8 +1754,8 @@ Searches an list for the smallest value, and returns the value.
 
 **Prototypes/Overloads**
 *	List_Min_Val(list)
-*	List_Min_Val(list, start)
-*	List_Min_Val(list, start, length)
+*	List_Min_Val(list, index)
+*	List_Min_Val(list, index, length)
 
 **Parameters**
 
@@ -1757,14 +1773,14 @@ Searches an list for the smallest value, and returns the value.
 <td>Pointer to the list.</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The index to start searching at</td>
 </tr>
 <tr>
 <td>length</td>
-<td>unsigned int</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The amount of elements to search</td>
 </tr>
@@ -1796,8 +1812,8 @@ Gets the sum of all values in the list.
 
 **Prototypes/Overloads**
 *	List_Sum(list)
-*	List_Sum(list, start)
-*	List_Sum(list, start, length)
+*	List_Sum(list, index)
+*	List_Sum(list, index, length)
 
 **Parameters**
 
@@ -1815,14 +1831,14 @@ Gets the sum of all values in the list.
 <td>Pointer to the list.</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The index to start searching at</td>
 </tr>
 <tr>
 <td>length</td>
-<td>unsigned int</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The amount of elements to search</td>
 </tr>
@@ -1854,8 +1870,8 @@ Gets the average of all values in the list.
 
 **Prototypes/Overloads**
 *	List_Average(list)
-*	List_Average(list, start)
-*	List_Average(list, start, length)
+*	List_Average(list, index)
+*	List_Average(list, index, length)
 
 **Parameters**
 
@@ -1873,14 +1889,14 @@ Gets the average of all values in the list.
 <td>Pointer to the list.</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The index to start searching at</td>
 </tr>
 <tr>
 <td>length</td>
-<td>unsigned int</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>The amount of elements to search</td>
 </tr>
@@ -1913,8 +1929,8 @@ Enumerates each element in the list, and performs an action on them.
 
 **Prototypes/Overloads**
 *	List_ForEach(list, action)
-*	List_ForEach(list, action,index)
-*	List_ForEach(list, action,index, count)
+*	List_ForEach(list, action, index)
+*	List_ForEach(list, action, index, length)
 
 **Parameters**
 
@@ -1944,8 +1960,8 @@ Enumerates each element in the list, and performs an action on them.
 <td>The element to start performing actions at.</td>
 </tr>
 <tr>
-<td>count</td>
-<td>unsigned int</td>
+<td>length</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>How many elements to perform an action on.</td>
 </tr>
@@ -1987,7 +2003,7 @@ Determines whether all elements of a sequence satisfy a condition.
 **Prototypes/Overloads**
 *	List_All(list, predicate)
 *	List_All(list, predicate, index)
-*	List_All(list, predicate, index, count)
+*	List_All(list, predicate, index, length)
 
 **Parameters**
 
@@ -2017,8 +2033,8 @@ Determines whether all elements of a sequence satisfy a condition.
 <td>The element to start at.</td>
 </tr>
 <tr>
-<td>count</td>
-<td>unsigned int</td>
+<td>length</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>How many elements to enumerate.</td>
 </tr>
@@ -2058,7 +2074,7 @@ Determines whether any element of a sequence exists or satisfies a condition.
 **Prototypes/Overloads**
 *	List_Any(list, predicate)
 *	List_Any(list, predicate, index)
-*	List_Any(list, predicate, index, count)
+*	List_Any(list, predicate, index, length)
 
 **Parameters**
 
@@ -2088,8 +2104,8 @@ Determines whether any element of a sequence exists or satisfies a condition.
 <td>The element to start at.</td>
 </tr>
 <tr>
-<td>count</td>
-<td>unsigned int</td>
+<td>length</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>How many elements to enumerate.</td>
 </tr>
@@ -2128,8 +2144,8 @@ Retrieves the index to the first value in the list that matches the predicate.
 
 **Prototypes/Overloads**
 *	List_Select(list, predicate)
-*	List_Select(list, predicate, start)
-*	List_Select(list, predicate, start, length)
+*	List_Select(list, predicate, index)
+*	List_Select(list, predicate, index, length)
 
 **Parameters**
 
@@ -2159,8 +2175,8 @@ Retrieves the index to the first value in the list that matches the predicate.
 <td>The element to start at.</td>
 </tr>
 <tr>
-<td>count</td>
-<td>unsigned int</td>
+<td>length</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>How many elements to enumerate.</td>
 </tr>
@@ -2265,8 +2281,8 @@ Retrieves the index to the first value in the list that matches the predicate.
 
 **Prototypes/Overloads**
 *	List_SelectVargs(list, predicate, arg_count, ap)
-*	List_SelectVargs(list, predicate, arg_count, ap, start)
-*	List_SelectVargs(list, predicate, arg_count, ap, start, length)
+*	List_SelectVargs(list, predicate, arg_count, ap, index)
+*	List_SelectVargs(list, predicate, arg_count, ap, index, length)
 
 **Parameters**
 
@@ -2302,14 +2318,14 @@ Retrieves the index to the first value in the list that matches the predicate.
 <td>The variadic arguments.</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The index to start searching at</td>
 </tr>
 <tr>
 <td>length</td>
-<td>uint</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>How many elements to enumerate.</td>
 </tr>
@@ -2356,8 +2372,8 @@ Retrieves a pointer to the first value in the list that matches the predicate.
 
 **Prototypes/Overloads**
 *	List_SelectPointer(list, predicate)
-*	List_SelectPointer(list, predicate, start)
-*	List_SelectPointer(list, predicate, start, length)
+*	List_SelectPointer(list, predicate, index)
+*	List_SelectPointer(list, predicate, index, length)
 
 **Parameters**
 
@@ -2381,14 +2397,14 @@ Retrieves a pointer to the first value in the list that matches the predicate.
 <td>Function pointer of type PREDICATE, used to check if an element satisfies a condition.</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The element to start at.</td>
 </tr>
 <tr>
 <td>length</td>
-<td>unsigned int</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>How many elements to enumerate.</td>
 </tr>
@@ -2491,8 +2507,8 @@ Retrieves a pointer to the first value in the list that matches the predicate.
 
 **Prototypes/Overloads**
 *	List_SelectPointerVargs(list, predicate, arg_count, ap)
-*	List_SelectPointerVargs(list, predicate, arg_count, ap, start)
-*	List_SelectPointerVargs(list, predicate, arg_count, ap, start, length)
+*	List_SelectPointerVargs(list, predicate, arg_count, ap, index)
+*	List_SelectPointerVargs(list, predicate, arg_count, ap, index, length)
 
 **Parameters**
 
@@ -2528,14 +2544,108 @@ Retrieves a pointer to the first value in the list that matches the predicate.
 <td>The variadic arguments.</td>
 </tr>
 <tr>
-<td>start</td>
+<td>index</td>
 <td>index_t</td>
 <td>Yes</td>
 <td>The element to start at.</td>
 </tr>
 <tr>
 <td>length</td>
-<td>unsigned int</td>
+<td>length_t</td>
+<td>Yes</td>
+<td>How many elements to enumerate.</td>
+</tr>
+</table>
+
+**Returns**
+
+`*`
+
+A pointer to the first value in the array that matches the predicate
+
+**Example**
+```
+bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
+{
+	return *((int*)value) == va_arg(ap, int) + va_arg(ap, int);
+}
+
+
+int* example(int arg_count, ...)
+{
+	va_list ap;
+	va_start(ap, arg_count);
+	
+	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        LIST_PTR list = new_List(sizeof(uint32_t));
+
+	return List_SelectVargs(list, predicate_args, arg_count, ap);	
+}
+
+void main()
+{
+	int* index = example(2, 4, 5); //Result = pointer to index 8, which holds a 9
+}
+
+```
+
+**Unsafe Macros**
+
+`Unsafe macros use malloc internally, and when you are done using, the array must be freed.`
+
+### List_SelectMany
+
+Enumerates through each value in the list, and checks it against the predicate's condition.
+Every value that matches the condition, will have a pointer to them added to a list that will be returned.
+
+
+**Prototypes/Overloads**
+*	List_SelectMany(list, predicate)
+*	List_SelectMany(list, predicate, index)
+*	List_SelectMany(list, predicate, index, length)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>ap</td>
+<td>va_list</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+<tr>
+<td>index</td>
+<td>index_t</td>
+<td>Yes</td>
+<td>The element to start at.</td>
+</tr>
+<tr>
+<td>length</td>
+<td>length_t</td>
 <td>Yes</td>
 <td>How many elements to enumerate.</td>
 </tr>
@@ -2575,20 +2685,100 @@ void main()
 
 ***
 
-**Unsafe Macros**
+### List_SelectMany
 
-`Unsafe macros use malloc internally, and when you are done using, the array must be freed.`
+Enumerates through each value in the list, and checks it against the predicate's condition.
+Every value that matches the condition, will have a pointer to them added to a list that will be returned.
 
 
+**Prototypes/Overloads**
+*	List_SelectMany(list, predicate)
+*	List_SelectMany(list, predicate, index)
+*	List_SelectMany(list, predicate, index, length)
 
-**Internal Functions**
+**Parameters**
 
-**Internal Unsafe Functions**
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>ap</td>
+<td>va_list</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+<tr>
+<td>index</td>
+<td>index_t</td>
+<td>Yes</td>
+<td>The element to start at.</td>
+</tr>
+<tr>
+<td>length</td>
+<td>length_t</td>
+<td>Yes</td>
+<td>How many elements to enumerate.</td>
+</tr>
+</table>
 
-## Macros (Main usage)
+**Returns**
 
-## Unsafe Macros
+`*`
+
+A pointer to the first value in the array that matches the predicate
+
+**Example**
+```
+bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
+{
+	return *((int*)value) == va_arg(ap, int) + va_arg(ap, int);
+}
+
+
+int* example(int arg_count, ...)
+{
+	va_list ap;
+	va_start(ap, arg_count);
+	
+	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        LIST_PTR list = new_List(sizeof(uint32_t));
+
+	return List_SelectVargs(list, predicate_args, arg_count, ap);	
+}
+
+void main()
+{
+	int* index = example(2, 4, 5); //Result = pointer to index 8, which holds a 9
+}
+
+```
+
+***
 
 ## Internal Functions
+
+## Internal Unsafe Functions
 
 **_Coming Soon_**
