@@ -2459,9 +2459,9 @@ Retrieves a pointer to the first value in the list that matches the predicate.
 </tr>
 <tr>
 <td>predicate</td>
-<td>PREDICATE</td>
+<td>PREDICATE_ARGS</td>
 <td>No</td>
-<td>Function pointer of type PREDICATE, used to check if an element satisfies a condition.</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
 </tr>
 <tr>
 <td>arg_count</td>
@@ -2527,9 +2527,9 @@ Retrieves a pointer to the first value in the list that matches the predicate.
 </tr>
 <tr>
 <td>predicate</td>
-<td>PREDICATE</td>
+<td>PREDICATE_ARGS</td>
 <td>No</td>
-<td>Function pointer of type PREDICATE, used to check if an element satisfies a condition.</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
 </tr>
 <tr>
 <td>arg_count</td>
@@ -2596,7 +2596,7 @@ void main()
 ### List_SelectMany
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
-Every value that matches the condition, will have a pointer to them added to a list that will be returned.
+Every value that satisfied the condition, its index will be added to a list and returned.
 
 
 **Prototypes/Overloads**
@@ -2641,60 +2641,56 @@ Every value that matches the condition, will have a pointer to them added to a l
 <td>index</td>
 <td>index_t</td>
 <td>Yes</td>
-<td>The element to start at.</td>
+<td>Zero based index at which to start enumeration.</td>
 </tr>
 <tr>
 <td>length</td>
 <td>length_t</td>
 <td>Yes</td>
-<td>How many elements to enumerate.</td>
+<td>The number of elements to enumerate.</td>
 </tr>
 </table>
 
 **Returns**
 
-`*`
+`LIST_PTR`
 
-A pointer to the first value in the array that matches the predicate
+A list of zero based indexes to all values in the array that matched the predicate, or NULL if there were no matches.
 
 **Example**
 ```
-bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
+bool predicate( const ELEMENT_PTR value)
 {
-	return *((int*)value) == va_arg(ap, int) + va_arg(ap, int);
+	return *((int*)value) > 5;
 }
 
+int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
-int* example(int arg_count, ...)
+LIST_PTR list = Array_To_List(array);
+
+LIST_PTR indexes = List_SelectMany(list, predicate); //Result = A list containing indexes to all the elements that satisfied the predicate.
+
+index_t* aligned = indexes->array;
+
+for(int i = 0; i < List_Count(indexes ); i++)
 {
-	va_list ap;
-	va_start(ap, arg_count);
-	
-	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-        LIST_PTR list = new_List(sizeof(uint32_t));
-
-	return List_SelectVargs(list, predicate_args, arg_count, ap);	
-}
-
-void main()
-{
-	int* index = example(2, 4, 5); //Result = pointer to index 8, which holds a 9
+	int value = list->array[aligned[i]];
 }
 
 ```
 
 ***
 
-### List_SelectMany
+### List_SelectManyPointers
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
-Every value that matches the condition, will have a pointer to them added to a list that will be returned.
+Every value that satisfied the condition, will have a pointer to them added to a list that will be returned.
 
 
 **Prototypes/Overloads**
-*	List_SelectMany(list, predicate)
-*	List_SelectMany(list, predicate, index)
-*	List_SelectMany(list, predicate, index, length)
+*	List_SelectManyPointers(list, predicate)
+*	List_SelectManyPointers(list, predicate, index)
+*	List_SelectManyPointers(list, predicate, index, length)
 
 **Parameters**
 
@@ -2733,31 +2729,416 @@ Every value that matches the condition, will have a pointer to them added to a l
 <td>index</td>
 <td>index_t</td>
 <td>Yes</td>
-<td>The element to start at.</td>
+<td>Zero based index at which to start enumeration.</td>
 </tr>
 <tr>
 <td>length</td>
 <td>length_t</td>
 <td>Yes</td>
-<td>How many elements to enumerate.</td>
+<td>The number of elements to enumerate.</td>
 </tr>
 </table>
 
 **Returns**
 
-`*`
+`LIST_PTR`
 
-A pointer to the first value in the array that matches the predicate
+A list of pointers to each value in the list that matched the predicate's conditions, or NULL if there were no matches.
+
+**Example**
+```
+bool predicate( const ELEMENT_PTR value)
+{
+	return *((int*)value) > 5;
+}
+
+int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+
+LIST_PTR list = Array_To_List(array);
+
+LIST_PTR pointers = List_SelectMany(list, predicate); //Result = A list containing pointers to all the elements that satisfied the predicate.
+
+int** aligned = pointers->array;
+
+for(int i = 0; i < List_Count(pointers); i++)
+{
+	int value = *aligned[i];
+}
+
+```
+
+***
+
+### List_SelectManyValues
+
+Enumerates through each value in the list, and checks it against the predicate's condition.
+Every value that satisfied the condition, will be added to a list and returned.
+
+
+**Prototypes/Overloads**
+*	List_SelectManyValues(list, predicate)
+*	List_SelectManyValues(list, predicate, index)
+*	List_SelectManyValues(list, predicate, index, length)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>ap</td>
+<td>va_list</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+<tr>
+<td>index</td>
+<td>index_t</td>
+<td>Yes</td>
+<td>Zero based index at which to start enumeration.</td>
+</tr>
+<tr>
+<td>length</td>
+<td>length_t</td>
+<td>Yes</td>
+<td>The number of elements to enumerate.</td>
+</tr>
+</table>
+
+**Returns**
+
+`LIST_PTR`
+
+A list of values from the original list that matched the conditions defined by predicate, or NULL if there was no matches.
+
+**Example**
+```
+bool predicate( const ELEMENT_PTR value)
+{
+	return *((int*)value) > 5;
+}
+
+int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+
+LIST_PTR list = Array_To_List(array);
+
+LIST_PTR values = List_SelectMany(list, predicate); //Result = A list containing copies of the values that satisfied the predicate.
+
+int* aligned = values->array;
+
+for(int i = 0; i < List_Count(values ); i++)
+{
+	int value = aligned[i];
+}
+
+```
+
+***
+
+### List_SelectManyArgs
+
+Enumerates through each value in the list, and checks it against the predicate's condition.
+Every value that satisfied the condition, its index will be added to a list and returned.
+
+
+**Prototypes/Overloads**
+*	List_SelectManyArgs(list, predicate, arg_count, ...)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE_ARGS</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>...</td>
+<td>Variadic</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+</table>
+
+**Returns**
+
+`LIST_PTR`
+
+A list of zero based indexes to all values in the array that matched the predicate, or NULL if there were no matches.
 
 **Example**
 ```
 bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 {
-	return *((int*)value) == va_arg(ap, int) + va_arg(ap, int);
+        int value = *((int*)value);
+	return value  > va_arg(ap, int) || value  < va_arg(ap, int);
+}
+
+void main()
+{
+	index_t* indexes = List_SelectManyArgs(list, predicate_args, 2, 3, 6);	
+
+	if(index != NULL)
+	{
+		for(int i = 0; i < List_Count(indexes ); i++)
+		{
+			int value = list->array[indexes[i]];
+		}
+	}
+}
+
+```
+
+***
+
+### List_SelectManyPointersArgs
+
+Enumerates through each value in the list, and checks it against the predicate's condition.
+Every value that satisfied the condition, will have a pointer to them added to a list that will be returned.
+
+
+**Prototypes/Overloads**
+*	List_SelectManyPointersArgs(list, predicate, arg_count, ...)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE_ARGS</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>...</td>
+<td>Variadic</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+</table>
+
+**Returns**
+
+`LIST_PTR`
+
+A list containing pointers to each value in the list that matched the predicate's conditions, or NULL if there were no matches.
+
+**Example**
+```
+bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
+{
+        int value = *((int*)value);
+	return value  > va_arg(ap, int) || value  < va_arg(ap, int);
+}
+
+void main()
+{
+	int** pointers = List_SelectManyArgs(list, predicate_args, 2, 3, 6);
+
+	if(index != NULL)
+	{
+		for(int i = 0; i < List_Count(pointers ); i++)
+		{
+			int value = *pointers[i];
+		}
+	}
+}
+
+```
+
+***
+
+### List_SelectManyValuesArgs
+
+Enumerates through each value in the list, and checks it against the predicate's condition.
+Every value that satisfied the condition, will be added to a list and returned.
+
+
+**Prototypes/Overloads**
+*	List_SelectManyValuesArgs(list, predicate, arg_count, ...)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE_ARGS</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>...</td>
+<td>Variadic</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+</table>
+
+**Returns**
+
+`LIST_PTR`
+
+A list of values from the original list that matched the conditions defined by predicate, or NULL if there was no matches.
+
+**Example**
+```
+bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
+{
+        int value = *((int*)value);
+	return value  > va_arg(ap, int) || value  < va_arg(ap, int);
+}
+
+void main()
+{
+	int* values = List_SelectManyArgs(list, predicate_args, 2, , 3, 6);	
+
+	if(values != NULL)
+	{
+		int value = values[i];
+	}
+}
+
+```
+
+***
+
+### List_SelectManyVargs
+
+Enumerates through each value in the list, and checks it against the predicate's condition.
+Every value that satisfied the condition, its index will be added to a list and returned.
+
+
+**Prototypes/Overloads**
+*	List_SelectManyVargs(list, predicate, arg_count, ...)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE_ARGS</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>ap</td>
+<td>va_list</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+</table>
+
+**Returns**
+
+`LIST_PTR`
+
+A list of zero based indexes to all values in the array that matched the predicate, or NULL if there were no matches.
+
+**Example**
+```
+bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
+{
+        int value = *((int*)value);
+	return value  > va_arg(ap, int) || value  < va_arg(ap, int);
 }
 
 
-int* example(int arg_count, ...)
+LIST_PTR example(int arg_count, ...)
 {
 	va_list ap;
 	va_start(ap, arg_count);
@@ -2765,12 +3146,203 @@ int* example(int arg_count, ...)
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
         LIST_PTR list = new_List(sizeof(uint32_t));
 
-	return List_SelectVargs(list, predicate_args, arg_count, ap);	
+	LIST_PTR matches = List_SelectManyArgs(list, predicate_args, arg_count, ap);	
+
+	List_Delete(list);
+
+	return matches;
 }
 
 void main()
 {
-	int* index = example(2, 4, 5); //Result = pointer to index 8, which holds a 9
+	index_t* indexes = example(2, 3, 6);
+
+	if(index != NULL)
+	{
+		for(int i = 0; i < List_Count(indexes ); i++)
+		{
+			int value = list->array[indexes [i]];
+		}
+	}
+}
+
+```
+
+***
+
+### List_SelectManyPointersVargs
+
+Enumerates through each value in the list, and checks it against the predicate's condition.
+Every value that satisfied the condition, will have a pointer to them added to a list that will be returned.
+
+
+**Prototypes/Overloads**
+*	List_SelectManyPointersVargs(list, predicate, arg_count, ...)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE_ARGS</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>ap</td>
+<td>va_list</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+</table>
+
+**Returns**
+
+`LIST_PTR`
+
+A list containing pointers to each value in the list that matched the predicate's conditions, or NULL if there were no matches.
+
+**Example**
+```
+bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
+{
+        int value = *((int*)value);
+	return value  > va_arg(ap, int) || value  < va_arg(ap, int);
+}
+
+
+LIST_PTR example(int arg_count, ...)
+{
+	va_list ap;
+	va_start(ap, arg_count);
+	
+	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        LIST_PTR list = new_List(sizeof(uint32_t));
+
+	LIST_PTR matches = List_SelectManyArgs(list, predicate_args, arg_count, ap);	
+
+	List_Delete(list);
+
+	return matches;
+}
+
+void main()
+{
+	int** pointers = example(2, 3, 6);
+
+	if(index != NULL)
+	{
+		for(int i = 0; i < List_Count(pointers ); i++)
+		{
+			int value = *pointers[i];
+		}
+	}
+}
+
+```
+
+***
+
+### List_SelectManyValuesVargs
+
+Enumerates through each value in the list, and checks it against the predicate's condition.
+Every value that satisfied the condition, will be added to a list and returned.
+
+
+**Prototypes/Overloads**
+*	List_SelectManyValuesVargs(list, predicate, arg_count, ...)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>list_t*</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE_ARGS</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>ap</td>
+<td>va_list</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+</table>
+
+**Returns**
+
+`LIST_PTR`
+
+A list of values from the original list that matched the conditions defined by predicate, or NULL if there was no matches.
+
+**Example**
+```
+bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
+{
+        int value = *((int*)value);
+	return value  > va_arg(ap, int) || value  < va_arg(ap, int);
+}
+
+
+LIST_PTR example(int arg_count, ...)
+{
+	va_list ap;
+	va_start(ap, arg_count);
+	
+	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        LIST_PTR list = new_List(sizeof(uint32_t));
+
+	LIST_PTR matches = List_SelectManyArgs(list, predicate_args, arg_count, ap);	
+
+	List_Delete(list);
+
+	return matches;
+}
+
+void main()
+{
+	int* values = example(2, 3, 6);
+
+	if(index != NULL)
+	{
+		int value = values [i];
+	}
 }
 
 ```
