@@ -59,11 +59,34 @@
 
 `Unsafe macros use malloc internally`
 
+* [List_SelectMany](#List_SelectMany)
+* [List_SelectManyPointers](#List_SelectManyPointers)
+* [List_SelectManyValues](#List_SelectManyValues)
+* [List_SelectManyArgs](#List_SelectManyArgs)
+* [List_SelectManyPointersArgs](#List_SelectManyPointersArgs)
+* [List_SelectManyValuesArgs](#List_SelectManyValuesArgs)
+* [List_SelectManyVargs](#List_SelectManyVargs)
+* [List_SelectManyPointersVargs](#List_SelectManyPointersVargs)
+* [List_SelectManyValuesVargs](#List_SelectManyValuesVargs)
+* [List_GetRange](#List_GetRange)
+* [List_InsertRange](#List_InsertRange)
+* [List_InsertList](#List_InsertList)
+* [List_Insert](#List_Insert)
+* [List_AddRange](#List_AddRange)
+* [List_AddList](#List_AddList)
+* [List_Add](#List_Add)
+* [List_PrependRange](#List_PrependRange)
+* [List_PrependList](#List_PrependList)
+* [List_PrependRange](#List_PrependRange)
+* [List_PrependRange](#List_PrependRange)
+
 _**Coming soon**_
 
 **Internal Functions**
 
 _**Coming soon**_
+
+***
 
 ## Initialization Macros
 
@@ -491,7 +514,9 @@ List_Delete(list);
 
 ```
 
-**Get/Set Macros**
+***
+
+## Get/Set Macros
 
 ### List_Array
 
@@ -808,7 +833,9 @@ char getV = *(char*)List_Val(list, 2);   //Result = 0
 `An error state will be reached if the tail is less than zero, or greater than the head`
 
 
-**Size and Capacity Macros**
+***
+
+## Size and Capacity Macros
 
 ### List_Capacity
 
@@ -1314,10 +1341,9 @@ List_AdjustTail(list, -5);       //ERROR, out of range
 
 `An error state will be reached if the tail is less than zero, or greater than the head`
 
+***
 
-
-
-**Macros**
+## Macros
 
 ### List_Contains
 
@@ -2589,7 +2615,9 @@ void main()
 
 ```
 
-**Unsafe Macros**
+***
+
+## Unsafe Macros
 
 `Unsafe macros use malloc internally, and when you are done using, the array must be freed.`
 
