@@ -1,5 +1,7 @@
 # List
 
+## Contents
+
 **Initialization Macros**
 
 `All Initialization Macros can be located in "geneticc/list/geneticc_list.h`
