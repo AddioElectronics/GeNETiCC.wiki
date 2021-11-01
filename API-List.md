@@ -2,6 +2,8 @@
 
 **Initialization Macros**
 
+`All Initialization Macros can be located in "geneticc/list/geneticc_list.h`
+
 * [new_List](#new_List)
 * [List_Init](#List_Init)
 * [Array_To_List](#Array_To_List)
@@ -12,6 +14,8 @@
 
 **Get/Set Macros**
 
+`All Get/Set Macros can be located in "geneticc/list/geneticc_list.h`
+
 * [List_Array](#List_Array)
 * [List_Get](#List_Get)
 * [List_Get_Std](#List_Get_Std)
@@ -19,6 +23,8 @@
 * [List_Val](#List_Val)
 
 **Size and Capacity Macros**
+
+`All macros can be located in "geneticc/list/geneticc_list.h`
 
 * [List_Capacity](#List_Capacity)
 * [List_Get_CapacitySize](#List_Get_CapacitySize)
@@ -33,6 +39,8 @@
 
 
 **Macros**
+
+`All Macros can be located in "geneticc/list/geneticc_list.h`
 
 * [List_Contains](#List_Contains)
 * [List_IndexOf](#List_IndexOf)
@@ -56,6 +64,8 @@
 
 
 **Unsafe Macros**
+
+`All Unsafe Macros can be located in "geneticc/list/geneticc_list.h`
 
 `Unsafe macros use malloc internally`
 
@@ -91,8 +101,16 @@
 * [List_Reverse](#List_Reverse)
 * [List_ConvertTo](#List_ConvertTo)
 
+**DMA Macros**
+<a name="dma_macros"/>
 
-_**Coming soon**_
+`All DMA Macros can be located in "geneticc/list/geneticc_list.h`
+
+`GENETICC_USE_DMA in "geneticc_config.h must be set to true to have DMA Macros/Functions available to you`
+
+**Internal Macros**
+
+`All Internal Macros can be located in "geneticc/list/internal/geneticc_list_internal_macros.h`
 
 **Internal Functions**
 
@@ -140,7 +158,7 @@ Allocates and Initializes a list.
 A pointer to the newly allocated list.
 
 **Example**
-```
+``` C
 LIST_PTR list = new_List(1); //Allocates and initializes a list which holds 1 byte values of any type, with a capacity of 4.
 ```
 
@@ -165,7 +183,7 @@ Properly initializes a list_t.
 </tr>
 <tr>
 <td>*out_list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list_t you are initializing..</td>
 </tr>
@@ -189,7 +207,7 @@ Properly initializes a list_t.
 
 
 **Example**
-```
+``` C
 list_t list;
 List_Init(&list, 1);    //Initializes a list which holds 1 byte values of any type, with a capacity of 4.
 ```
@@ -204,6 +222,7 @@ Initializes a list from an already existing array.
 *	Array_To_List(array)
 *	Array_To_List(array, length)
 *	Array_To_List(array, length, populated_length)
+*	Array_To_List(array, length, populated_length, elem_size)
 
 **Parameters**
 
@@ -232,6 +251,12 @@ Initializes a list from an already existing array.
 <td>Yes</td>
 <td>The amount of elements currently in the array.</td>
 </tr>
+<tr>
+<td>elem_size</td>
+<td>element_size_t</td>
+<td>Yes</td>
+<td>The size of a single element in the array. *Required if passing a pointer whos type does not represent the internal values. (ARRAY_PTR, void*)</td>
+</tr>
 </table>
 
 **Returns**
@@ -241,7 +266,7 @@ Initializes a list from an already existing array.
 A pointer to the newly allocated list.
 
 **Example**
-```
+``` C
 char array[10];
 
 for(int i = 0; i < 5; i++)
@@ -257,7 +282,6 @@ LIST_PTR list = Array_To_List(&array, 10, 5);
 capacity_count_t capacity = List_Get_Capacity(list); //Returns 10
 length_t count = List_Count(list);                   //Returns 5
 
-//list->array == &array
 ```
 
 ***
@@ -271,6 +295,7 @@ Copies the array into a new block of memory. (Use Array_To_list to use the same 
 *	Array_CopyTo_List(array)
 *	Array_CopyTo_List(array, length)
 *	Array_CopyTo_List(array, length, populated_length)
+*	Array_CopyTo_List(array, length, populated_length, elem_size)
 
 **Parameters**
 
@@ -299,6 +324,12 @@ Copies the array into a new block of memory. (Use Array_To_list to use the same 
 <td>Yes</td>
 <td>The amount of elements currently in the array.</td>
 </tr>
+<tr>
+<td>elem_size</td>
+<td>element_size_t</td>
+<td>Yes</td>
+<td>The size of a single element in the array. *Required if passing a pointer whos type does not represent the internal values. (ARRAY_PTR, void*)</td>
+</tr>
 </table>
 
 **Returns**
@@ -308,7 +339,7 @@ Copies the array into a new block of memory. (Use Array_To_list to use the same 
 A pointer to the newly allocated list.
 
 **Example**
-```
+``` C
 char array[10];
 
 for(int i = 0; i < 5; i++)
@@ -337,6 +368,7 @@ Initializes a list from an already existing array.
 *	Array_Init_List(array, out_list)
 *	Array_Init_List(array, length, out_list)
 *	Array_Init_List(array, length, populated_length, out_list)
+*	Array_Init_List(array, length, populated_length, elem_size, out_list)
 
 **Parameters**
 
@@ -366,8 +398,14 @@ Initializes a list from an already existing array.
 <td>The amount of elements currently in the array.</td>
 </tr>
 <tr>
+<td>elem_size</td>
+<td>element_size_t</td>
+<td>Yes</td>
+<td>The size of a single element in the array. *Required if passing a pointer whos type does not represent the internal values. (ARRAY_PTR, void*)</td>
+</tr>
+<tr>
 <td>*out_list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list_t you are initializing..</td>
 </tr>
@@ -378,7 +416,7 @@ Initializes a list from an already existing array.
 `void`	
 
 **Example**
-```
+``` C
 char array[10];
 list_t list;
 
@@ -416,6 +454,7 @@ Allocates and initializes a list, and then copies an already existing array to t
 *	Array_CopyInit_List(array, out_list)
 *	Array_CopyInit_List(array, length, out_list)
 *	Array_CopyInit_List(array, length, populated_length, out_list)
+*	Array_CopyInit_List(array, length, populated_length, elem_size, out_list)
 
 **Parameters**
 
@@ -445,8 +484,14 @@ Allocates and initializes a list, and then copies an already existing array to t
 <td>The amount of elements currently in the array.</td>
 </tr>
 <tr>
+<td>elem_size</td>
+<td>element_size_t</td>
+<td>Yes</td>
+<td>The size of a single element in the array. *Required if passing a pointer whos type does not represent the internal values. (ARRAY_PTR, void*)</td>
+</tr>
+<tr>
 <td>*out_list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list_t you are initializing..</td>
 </tr>
@@ -457,7 +502,7 @@ Allocates and initializes a list, and then copies an already existing array to t
 `void`	
 
 **Example**
-```
+``` C
 int array[10];
 list_t list;
 
@@ -501,7 +546,7 @@ Frees the list and its internal array from memory.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -512,7 +557,7 @@ Frees the list and its internal array from memory.
 `void`
 
 **Example**
-```
+``` C
 char array[5] = {1, 2, 3, 4, 5};
 
 LIST_PTR list = Array_CopyTo_List(&array);
@@ -549,7 +594,7 @@ Gets a pointer aligned to the first element in the array.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -564,7 +609,7 @@ Returns a pointer to the first element in the internal array.
 Is equal to list->array + list->tail;
 
 **Example**
-```
+``` C
 char array[5] = {1, 2, 3, 4, 5};
 
 LIST_PTR list = Array_To_List(&array);
@@ -610,7 +655,7 @@ Moves the tail, changing the size of the internal array.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -623,7 +668,7 @@ Moves the tail, changing the size of the internal array.
 Pointer to the element at the index, or null if the index was out of range.
 
 **Example**
-```
+``` C
 char array[5] = {1, 2, 3, 4, 5};
 
 LIST_PTR list = Array_To_List(&array);
@@ -658,7 +703,7 @@ Gets a value which resides at the specified index in the list.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list. `Can only be holding a standard data type.`</td>
 </tr>
@@ -683,7 +728,7 @@ Gets a value which resides at the specified index in the list.
 The value residing at the index.
 
 **Example**
-```
+``` C
 char array[5] = {1, 2, 3, 4, 5};
 
 LIST_PTR list = Array_To_List(&array);
@@ -715,7 +760,7 @@ Sets the element at the index to the value.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list. `Can only be holding a standard data type.`</td>
 </tr>
@@ -740,7 +785,7 @@ Sets the element at the index to the value.
 True if the value was set, or null if the index was out of range.
 
 **Example**
-```
+``` C
 char array[5] = {1, 2, 3, 4, 5};
 
 LIST_PTR list = Array_To_List(&array);
@@ -772,7 +817,7 @@ Either gets a value from the index, or sets the value at the index.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -805,7 +850,7 @@ True if the capacity was able to bet set.
 False if the index was out of range.
 
 **Example**
-```
+``` C
 char array = {1, 2, 3, 4, 5};
 LIST_PTR list = Array_To_List(&array);
 
@@ -843,7 +888,7 @@ Either returns the current capacity, or sets a new capacity for the list.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -870,7 +915,7 @@ True if the capacity was able to bet set.
 False if the capacity is greater than the maximum, or less than the count (How many elements in the array are populated).
 
 **Example**
-```
+``` C
 LIST_PTR list = new_List(sizeof(int));
 
 capacity_count_t capacityCount = List_Capacity(list);           //Returns 4
@@ -907,7 +952,7 @@ Gets the capacity represented as bytes.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -920,7 +965,7 @@ Gets the capacity represented as bytes.
 The current capacity of the list, represented as bytes.
 
 **Example**
-```
+``` C
 LIST_PTR list = new_List(sizeof(int));
 
 capacity_size_t capacitySize =   List_Get_CapacitySize(list);   //Returns 16
@@ -950,7 +995,7 @@ Gets the capacity of of the list, represented as element count.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -971,7 +1016,7 @@ True if the capacity was able to bet set.
 False if the capacity is greater than the maximum, or less than the count (How many elements in the array are populated).
 
 **Example**
-```
+``` C
 LIST_PTR list = new_List(sizeof(int));
 
 capacity_count_t capacityCount = List_Get_Capacity(list);           //Returns 4
@@ -999,7 +1044,7 @@ Gets the total size of elements in the list.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1012,7 +1057,7 @@ Gets the total size of elements in the list.
 Size of the populated elements in the list represented as bytes. `Not equal to the size of the internal array.`
 
 **Example**
-```
+``` C
 LIST_PTR list = new_List(sizeof(int));
 
 size_t size = List_Size(list);           //Returns 0
@@ -1044,7 +1089,7 @@ Gets the total count of elements in the list.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1057,7 +1102,7 @@ Gets the total count of elements in the list.
 Count of the populated elements in the list. `Not equal to the size of the internal array.`
 
 **Example**
-```
+``` C
 LIST_PTR list = new_List(sizeof(int));
 
 length_t size = List_Count(list);           //Returns 0
@@ -1092,7 +1137,7 @@ Moves the elements in the array so the tail is at index 0.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1103,7 +1148,7 @@ Moves the elements in the array so the tail is at index 0.
 `void`
 
 **Example**
-```
+``` C
 char array = {1, 2, 3, 4, 5};
 LIST_PTR list = Array_To_List(&array);
 
@@ -1142,7 +1187,7 @@ and then reallocates the array.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1153,7 +1198,7 @@ and then reallocates the array.
 `void`
 
 **Example**
-```
+``` C
 char array[10];
 
 for(int i = 0; i < 5; i++)
@@ -1203,7 +1248,7 @@ Moves the head, changing the size of the internal array, while making sure the h
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1228,7 +1273,7 @@ Moves the head, changing the size of the internal array, while making sure the h
 Returns the new size of the list.
 
 **Example**
-```
+``` C
 char array[5] = {1, 2, 3, 4, 5};
 
 LIST_PTR list = Array_To_List(&array);
@@ -1273,7 +1318,7 @@ Moves the tail, changing the size of the internal array.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1298,7 +1343,7 @@ Moves the tail, changing the size of the internal array.
 Returns the new size of the list.
 
 **Example**
-```
+``` C
 char array[5] = {1, 2, 3, 4, 5};
 
 LIST_PTR list = Array_To_List(&array);
@@ -1351,7 +1396,7 @@ Searches n list for a value, and confirms its existence.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1382,7 +1427,7 @@ Searches n list for a value, and confirms its existence.
 If the list contains the value.
 
 **Example**
-```
+``` C
 char array[5] = {1, 2, 3, 4, 5};
 
 LIST_PTR list = Array_To_List(&array);
@@ -1414,7 +1459,7 @@ Search an list for a specific value, and returns the first index.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1445,7 +1490,7 @@ Search an list for a specific value, and returns the first index.
 The zero-based index of the value, or -1 if the value does not exist in the array
 
 **Example**
-```
+``` C
 char array[5] = {1, 2, 3, 4, 5};
 
 LIST_PTR list = Array_To_List(&array);
@@ -1477,7 +1522,7 @@ Searches an list from back to front for a value, and returns the index of the fi
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1508,7 +1553,7 @@ Searches an list from back to front for a value, and returns the index of the fi
 The last index of the value, or -1 if the value does not exist in the array.
 
 **Example**
-```
+``` C
 uint32_t array[8] = {1, 2, 3, 4, 1, 2, 3, 4};
 
 LIST_PTR list = Array_To_List(&array);
@@ -1541,7 +1586,7 @@ Counts how many times "value" is seen in the list.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1572,7 +1617,7 @@ Counts how many times "value" is seen in the list.
 A count of how many times "value" was in the list.
 
 **Example**
-```
+``` C
 uint32_t array[8] = {1, 2, 3, 4, 1, 2, 3, 4};
 
 LIST_PTR list = Array_To_List(&array);
@@ -1605,7 +1650,7 @@ Searches an list for the largest value, and returns its index.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1630,7 +1675,7 @@ Searches an list for the largest value, and returns its index.
 The index of the largest value in the list.
 
 **Example**
-```
+``` C
 uint32_t array[8] = {1, 2, 3, 4, 1, 2, 3, 4};
 
 LIST_PTR list = Array_To_List(&array);
@@ -1663,7 +1708,7 @@ Searches an list for the largest value, and returns the value.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1688,7 +1733,7 @@ Searches an list for the largest value, and returns the value.
 The largest value in the list.
 
 **Example**
-```
+``` C
 uint32_t array[8] = {1, 2, 3, 4, 1, 2, 3, 4};
 
 LIST_PTR list = Array_To_List(&array);
@@ -1721,7 +1766,7 @@ Searches an list for the smallest value, and returns its index.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1746,7 +1791,7 @@ Searches an list for the smallest value, and returns its index.
 The index of the smallest value in the list.
 
 **Example**
-```
+``` C
 int array[8] = {1, 2, 3, -4, 1, 2, 3, 4};
 
 LIST_PTR list = Array_To_List(&array);
@@ -1779,7 +1824,7 @@ Searches an list for the smallest value, and returns the value.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1804,7 +1849,7 @@ Searches an list for the smallest value, and returns the value.
 The smallest value in the list.
 
 **Example**
-```
+``` C
 int array[8] = {1, 2, 3, -4, 1, 2, 3, 4};
 
 LIST_PTR list = Array_To_List(&array);
@@ -1837,7 +1882,7 @@ Gets the sum of all values in the list.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1862,7 +1907,7 @@ Gets the sum of all values in the list.
 The sum of all values in the list.
 
 **Example**
-```
+``` C
 uint32_t array[8] = {1, 2, 3, 4, 1, 2, 3, 4};
 
 LIST_PTR list = Array_To_List(&array);
@@ -1895,7 +1940,7 @@ Gets the average of all values in the list.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1920,7 +1965,7 @@ Gets the average of all values in the list.
 The index of the smallest value in the list.
 
 **Example**
-```
+``` C
 float array[8] = {1, 2, 3, 4, 1, 2, 3, 4};
 
 LIST_PTR list = Array_To_List(&array);
@@ -1954,7 +1999,7 @@ Enumerates each element in the list, and performs an action on them.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -1984,7 +2029,7 @@ Enumerates each element in the list, and performs an action on them.
 
 
 **Example**
-```
+``` C
 void action_example(ELEMENT_PTR element)
 {
 	free(*(int**)element);
@@ -2027,7 +2072,7 @@ Determines whether all elements of a sequence satisfy a condition.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -2058,7 +2103,7 @@ Determines whether all elements of a sequence satisfy a condition.
 True if all elements in the sequence satisfied the condition.
 
 **Example**
-```
+``` C
 //Checks to see if the element is positive.
 bool predicate(const ELEMENT_PTR value)
 {
@@ -2098,7 +2143,7 @@ Determines whether any element of a sequence exists or satisfies a condition.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -2129,7 +2174,7 @@ Determines whether any element of a sequence exists or satisfies a condition.
 True if any elements in the sequence satisfied the condition.
 
 **Example**
-```
+``` C
 //Checks to see if the element is negative.
 bool predicate(const ELEMENT_PTR value)
 {
@@ -2169,7 +2214,7 @@ Retrieves the index to the first value in the list that matches the predicate.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -2200,7 +2245,7 @@ Retrieves the index to the first value in the list that matches the predicate.
 Zero based index of the first value in the array that matches the predicate, or -1 if the value does not exist.
 
 **Example**
-```
+``` C
 //Checks to see if the element is above 5.
 bool predicate(const uint8_t* value)
 {
@@ -2238,15 +2283,15 @@ Retrieves the index to the first value in the list that matches the predicate.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
 <tr>
 <td>predicate</td>
-<td>PREDICATE</td>
+<td>PREDICATE_ARGS</td>
 <td>No</td>
-<td>Function pointer of type PREDICATE, used to check if an element satisfies a condition.</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
 </tr>
 <tr>
 <td>arg_count</td>
@@ -2269,7 +2314,7 @@ Retrieves the index to the first value in the list that matches the predicate.
 Zero based index of the first value in the array that matches the predicate, or -1 if the value does not exist.
 
 **Example**
-```
+``` C
 //Checks to see if the element equals 3 + 4
 bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 {
@@ -2306,15 +2351,15 @@ Retrieves the index to the first value in the list that matches the predicate.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
 <tr>
 <td>predicate</td>
-<td>PREDICATE</td>
+<td>PREDICATE_ARGS</td>
 <td>No</td>
-<td>Function pointer of type PREDICATE, used to check if an element satisfies a condition.</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
 </tr>
 <tr>
 <td>arg_count</td>
@@ -2349,7 +2394,7 @@ Retrieves the index to the first value in the list that matches the predicate.
 Zero based index of the first value in the array that matches the predicate, or -1 if the value does not exist.
 
 **Example**
-```
+``` C
 bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 {
 	return *((int*)value) == va_arg(ap, int) + va_arg(ap, int);
@@ -2397,7 +2442,7 @@ Retrieves a pointer to the first value in the list that matches the predicate.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -2428,7 +2473,7 @@ Retrieves a pointer to the first value in the list that matches the predicate.
 Zero based index of the first value in the array that matches the predicate, or -1 if the value does not exist.
 
 **Example**
-```
+``` C
 //Checks to see if the element is above 5.
 bool predicate(const uint8_t* value)
 {
@@ -2464,7 +2509,7 @@ Retrieves a pointer to the first value in the list that matches the predicate.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -2495,7 +2540,7 @@ Retrieves a pointer to the first value in the list that matches the predicate.
 A pointer to the first value in the array that matches the predicate
 
 **Example**
-```
+``` C
 //Checks to see if the element equals 3 + 4
 bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 {
@@ -2532,7 +2577,7 @@ Retrieves a pointer to the first value in the list that matches the predicate.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -2575,7 +2620,7 @@ Retrieves a pointer to the first value in the list that matches the predicate.
 A pointer to the first value in the array that matches the predicate
 
 **Example**
-```
+``` C
 bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 {
 	return *((int*)value) == va_arg(ap, int) + va_arg(ap, int);
@@ -2628,7 +2673,7 @@ Every value that satisfied the condition, its index will be added to a list and 
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -2671,7 +2716,7 @@ Every value that satisfied the condition, its index will be added to a list and 
 A list of zero based indexes to all values in the array that matched the predicate, or NULL if there were no matches.
 
 **Example**
-```
+``` C
 bool predicate( const ELEMENT_PTR value)
 {
 	return *((int*)value) > 5;
@@ -2716,7 +2761,7 @@ Every value that satisfied the condition, will have a pointer to them added to a
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -2759,7 +2804,7 @@ Every value that satisfied the condition, will have a pointer to them added to a
 A list of pointers to each value in the list that matched the predicate's conditions, or NULL if there were no matches.
 
 **Example**
-```
+``` C
 bool predicate( const ELEMENT_PTR value)
 {
 	return *((int*)value) > 5;
@@ -2804,7 +2849,7 @@ Every value that satisfied the condition, will be added to a list and returned.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -2847,7 +2892,7 @@ Every value that satisfied the condition, will be added to a list and returned.
 A list of values from the original list that matched the conditions defined by predicate, or NULL if there was no matches.
 
 **Example**
-```
+``` C
 bool predicate( const ELEMENT_PTR value)
 {
 	return *((int*)value) > 5;
@@ -2890,7 +2935,7 @@ Every value that satisfied the condition, its index will be added to a list and 
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -2921,7 +2966,7 @@ Every value that satisfied the condition, its index will be added to a list and 
 A list of zero based indexes to all values in the array that matched the predicate, or NULL if there were no matches.
 
 **Example**
-```
+``` C
 bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 {
         int value = *((int*)value);
@@ -2965,7 +3010,7 @@ Every value that satisfied the condition, will have a pointer to them added to a
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -2996,7 +3041,7 @@ Every value that satisfied the condition, will have a pointer to them added to a
 A list containing pointers to each value in the list that matched the predicate's conditions, or NULL if there were no matches.
 
 **Example**
-```
+``` C
 bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 {
         int value = *((int*)value);
@@ -3040,7 +3085,7 @@ Every value that satisfied the condition, will be added to a list and returned.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -3071,7 +3116,7 @@ Every value that satisfied the condition, will be added to a list and returned.
 A list of values from the original list that matched the conditions defined by predicate, or NULL if there was no matches.
 
 **Example**
-```
+``` C
 bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 {
         int value = *((int*)value);
@@ -3112,7 +3157,7 @@ Every value that satisfied the condition, its index will be added to a list and 
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -3143,7 +3188,7 @@ Every value that satisfied the condition, its index will be added to a list and 
 A list of zero based indexes to all values in the array that matched the predicate, or NULL if there were no matches.
 
 **Example**
-```
+``` C
 bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 {
         int value = *((int*)value);
@@ -3203,7 +3248,7 @@ Every value that satisfied the condition, will have a pointer to them added to a
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -3234,7 +3279,7 @@ Every value that satisfied the condition, will have a pointer to them added to a
 A list containing pointers to each value in the list that matched the predicate's conditions, or NULL if there were no matches.
 
 **Example**
-```
+``` C
 bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 {
         int value = *((int*)value);
@@ -3294,7 +3339,7 @@ Every value that satisfied the condition, will be added to a list and returned.
 </tr>
 <tr>
 <td>list</td>
-<td>list_t*</td>
+<td>LIST_PTR</td>
 <td>No</td>
 <td>Pointer to the list.</td>
 </tr>
@@ -3325,7 +3370,7 @@ Every value that satisfied the condition, will be added to a list and returned.
 A list of values from the original list that matched the conditions defined by predicate, or NULL if there was no matches.
 
 **Example**
-```
+``` C
 bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 {
         int value = *((int*)value);
@@ -3359,6 +3404,1379 @@ void main()
 }
 
 ```
+
+***
+
+### List_GetRange
+
+Gets a range of elements from a list, and returns them inside a new list.
+
+
+**Prototypes/Overloads**
+*	List_GetRange(list, index, length)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>index</td>
+<td>index_t</td>
+<td>No</td>
+<td>Zero based index at which to start enumeration.</td>
+</tr>
+<tr>
+<td>length</td>
+<td>length_t</td>
+<td>No</td>
+<td>The number of elements to get.</td>
+</tr>
+</table>
+
+**Returns**
+
+`LIST_PTR`
+
+Pointer to the new list containing the range.
+
+**Example**
+``` C
+int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+
+LIST_PTR list = Array_To_List(array);
+
+LIST_PTR range = List_GetRange(list, 5, 3);     //Result = range->array = {6, 7, 8}
+```
+
+***
+
+### List_InsertRange
+
+Inserts an array of values into a list, at the specified index.
+If range has elements that are a different size than the list, it will discard or pad bytes while inserting.
+
+
+**Prototypes/Overloads**
+*	List_InsertRange(list, range, index)
+*	List_InsertRange(list, range, index, length)
+*	List_InsertRange(list, range, index, length, elem_size)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>range</td>
+<td>ARRAY_PTR</td>
+<td>No</td>
+<td>The range of values to insert.</td>
+</tr>
+<tr>
+<td>index</td>
+<td>index_t</td>
+<td>No</td>
+<td>Zero based index at which to insert the range.</td>
+</tr>
+<tr>
+<td>length</td>
+<td>length_t</td>
+<td>Yes</td>
+<td>The number of elements in range. *Required for pointer arrays.</td>
+</tr>
+<tr>
+<td>elem_size</td>
+<td>element_size_t</td>
+<td>Yes</td>
+<td>The size of the type of elements in "range." *Required when passing a struct.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True if the range was inserted, or false if the capacity was at its limit.
+
+**Example**
+``` C
+int array[4] = {'1', '2', '3', '4'};
+char range[5] = {'r', 'a', 'n', 'g', 'e'};
+
+LIST_PTR list = Array_To_List(array);
+
+List_InsertRange(list, range, 2);     //Result = list->array = {'1', '2', 'r', 'a', 'n', 'g', 'e', '3', '4'}
+```
+
+***
+
+### List_InsertList
+
+Inserts an array of values into a list, at the specified index.
+
+`If insert_list->elem_size is different than list->elem_size, it will discard or pad bytes while inserting.`
+
+
+**Prototypes/Overloads**
+*	List_InsertList(list, insert_list, index)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>insert_list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list_t which will be inserted.</td>
+</tr>
+<tr>
+<td>index</td>
+<td>index_t</td>
+<td>No</td>
+<td>Zero based index at which to insert the list.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True if the range was inserted, or false if the capacity was at its limit.
+
+**Example**
+``` C
+int array[4] = {'1', '2', '3', '4'};
+char range[5] = {'r', 'a', 'n', 'g', 'e'};
+
+LIST_PTR list = Array_To_List(array);
+LIST_PTR listRange= Array_To_List(range);
+
+List_InsertList(list, listRange, 2);     //Result = list->array = {'1', '2', 'r', 'a', 'n', 'g', 'e', '3', '4'}
+```
+
+***
+
+### List_Insert
+
+Inserts a value into the list, at the specified index.
+
+`If the value is a different size than values in the list, it will discard or pad bytes while inserting.`
+
+**Prototypes/Overloads**
+*	List_Insert(list, value, index)
+*	List_Insert(list, value, index, elem_size)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>value</td>
+<td>Any</td>
+<td>No</td>
+<td>Value or pointer to the value..</td>
+</tr>
+<tr>
+<td>index</td>
+<td>index_t</td>
+<td>No</td>
+<td>Zero based index at which to insert the value.</td>
+</tr>
+<tr>
+<td>elem_size</td>
+<td>element_size_t</td>
+<td>Yes</td>
+<td>The size of the type of elements in "range." *Required when passing a struct or pointer.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True if the value was inserted, or false if the capacity was at its limit.
+
+**Examples**
+
+_Constant_
+``` C
+int array[4] = {'1', '2', '3', '4'};
+
+LIST_PTR list = Array_To_List(array);
+
+List_Insert(list, 'a', 2);     //Result = list->array = {'1', '2','a','3', '4'}
+```
+
+_Struct_
+``` C
+typedef struct
+{
+	int a;
+	float b;
+}example_struct_t;
+
+example_struct_t array[4];
+
+for(int i = 0; i < 4; i++)
+{
+	array[i].a = i;
+	array[i].b = i + 0.5f;
+}
+
+example struct_t value = {.a = -1, .b = -0.5f};
+
+LIST_PTR list = Array_To_List(array);
+
+//elem_size required when passing structs with this method.
+List_Insert(list, &value, 2, sizeof(example_struct_t); 
+
+```
+
+***
+
+### List_AddRange
+
+Adds an array of values on to the end of the list.
+
+`If range has elements that are a different size than the list, it will discard or pad bytes while adding.`
+
+
+**Prototypes/Overloads**
+*	List_AddRange(list, range)								
+*	List_AddRange(list, range, range_length)
+*	List_AddRange(list, range, range_length, elem_size)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>range</td>
+<td>ARRAY_PTR</td>
+<td>No</td>
+<td>The range of values to add.</td>
+</tr>
+<tr>
+<td>length</td>
+<td>length_t</td>
+<td>Yes</td>
+<td>The amount of elements in "range." *Required for pointer arrays.</td>
+</tr>
+<tr>
+<td>elem_size</td>
+<td>element_size_t</td>
+<td>Yes</td>
+<td>The size of the type of elements in "range." *Required when passing a struct.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True if the range was added, or false if the capacity was at its limit.
+
+**Example**
+``` C
+int array[4] = {'1', '2', '3', '4'};
+char range[5] = {'r', 'a', 'n', 'g', 'e'};
+
+LIST_PTR list = Array_To_List(array);
+
+List_AddRange(list, range);     //Result = list->array = {'1', '2', '3', '4', 'r', 'a', 'n', 'g', 'e'}
+```
+
+***
+
+### List_AddList
+
+Adds a list of values on to the end of a list.
+
+`If add_list->elem_size is different than list->elem_size, it will discard or pad bytes while adding.`
+
+**Prototypes/Overloads**
+*	List_AddList(list, add_list)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>add_list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list_t which will be added.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True if the list was added, or false if the capacity was at its limit.
+
+**Example**
+``` C
+int array[4] = {'1', '2', '3', '4'};
+char range[5] = {'r', 'a', 'n', 'g', 'e'};
+
+LIST_PTR list = Array_To_List(array);
+LIST_PTR rangeList = Array_To_List(rangeList );
+
+List_AddList(list, rangeList);     //Result = list->array = {'1', '2', '3', '4', 'r', 'a', 'n', 'g', 'e'}
+```
+
+***
+
+### List_Add
+
+Adds a value to the end of a list.
+
+`If the value is a different size than values in the list, it will discard or pad bytes while adding.`
+
+
+**Prototypes/Overloads**
+*	List_Add(list, value)	
+*	List_Add(list, value, elem_size)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>value</td>
+<td>Any</td>
+<td>No</td>
+<td>Value or pointer to the value..</td>
+</tr>
+<tr>
+<td>elem_size</td>
+<td>element_size_t</td>
+<td>Yes</td>
+<td>The size of the type of elements in "range." *Required when passing a struct or pointer.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True if the value was added, or false if the capacity was at its limit.
+
+**Example**
+``` C
+int array[4] = {'1', '2', '3', '4'};
+
+LIST_PTR list = Array_To_List(array);
+
+List_Add(list, '5');     //Result = list->array = {'1', '2', '3', '4', '5'}
+```
+
+***
+
+### List_PrependRange
+
+Adds a range of values to the start of a list.
+
+`If range has elements that are a different size than the list, it will discard or pad bytes while inserting.`
+
+
+**Prototypes/Overloads**
+*	List_PrependRange(list, range)
+*	List_PrependRange(list, range, length)	
+*	List_PrependRange(list, range, length, elem_size)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>range</td>
+<td>ARRAY_PTR</td>
+<td>No</td>
+<td>The range of values to prepend.</td>
+</tr>
+<tr>
+<td>length</td>
+<td>length_t</td>
+<td>Yes</td>
+<td>The amount of elements in "range." *Required for pointer arrays.</td>
+</tr>
+<tr>
+<td>elem_size</td>
+<td>element_size_t</td>
+<td>Yes</td>
+<td>The size of the type of elements in "range." *Required when passing a struct.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True if the values were prended, or false if the capacity was at its limit.
+
+**Example**
+``` C
+int array[4] = {'1', '2', '3', '4'};
+char range[5] = {'r', 'a', 'n', 'g', 'e'};
+
+LIST_PTR list = Array_To_List(array);
+
+List_PrependRange(list, range);     //Result = list->array = {'r', 'a', 'n', 'g', 'e', '1', '2', '3', '4'}
+```
+
+***
+
+### List_PrependList
+
+Adds a list of values to the start of a list.
+
+`If prepend_list->elem_size is different than list->elem_size, it will discard or pad bytes while inserting.`
+
+
+**Prototypes/Overloads**
+*	/param	list			Pointer to the list
+*	/param	prepend_list	Pointer to the list to prepend.
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>prepend_list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to a list_t which will be added to the start of "list."</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True if the list was prepended, or false if the capacity was at its limit.
+
+**Example**
+``` C
+int array[4] = {'1', '2', '3', '4'};
+char range[5] = {'r', 'a', 'n', 'g', 'e'};
+
+LIST_PTR list = Array_To_List(array);
+LIST_PTR listRange = Array_To_List(array);
+
+List_PrependList(list, listRange );     //Result = list->array = {'r', 'a', 'n', 'g', 'e', '1', '2', '3', '4'}
+```
+
+***
+
+### List_Prepend
+
+Prepends a value to the start of a list.
+
+`If the value is a different size than values in the list, it will discard or pad bytes while prepending.`
+
+
+**Prototypes/Overloads**
+*	List_Prepend(list, value)
+*	List_Prepend(list, value, elem_size)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>value</td>
+<td>Any</td>
+<td>No</td>
+<td>Value or pointer to the value..</td>
+</tr>
+<tr>
+<td>elem_size</td>
+<td>element_size_t</td>
+<td>Yes</td>
+<td>The size of the type of elements in "range." *Required when passing a struct or pointer.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True if the value was prepended, or false if the capacity was at its limit.
+
+**Example**
+``` C
+int array[4] = {'1', '2', '3', '4'};
+
+LIST_PTR list = Array_To_List(array);
+
+List_Prepend(list, '0');     //Result = list->array = {'0', '1', '2', '3', '4'}
+```
+
+***
+
+### List_RemoveRange
+
+Removes a range of values from a list.
+
+**Prototypes/Overloads**
+*	List_RemoveRange(list,  index, length)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>index</td>
+<td>index_t</td>
+<td>No</td>
+<td>The element to start removing at.</td>
+</tr>
+<tr>
+<td>length</td>
+<td>length_t</td>
+<td>No</td>
+<td>How many elements to remove.</td>
+</tr>
+</table>
+
+**Returns**
+
+`void`
+
+**Example**
+``` C
+int array[4] = {'1', '2', '3', '4'};
+
+LIST_PTR list = Array_To_List(array);
+
+List_RemoveRange(list, 1, 2);     //Result = list->array = {'1', '4'}
+```
+
+***
+
+### List_RemoveAt
+
+Removes an element from a list, at a specified index.
+
+**Prototypes/Overloads**
+*	List_RemoveAt(list,  index)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>index</td>
+<td>index_t</td>
+<td>No</td>
+<td>The element to start removing at.</td>
+</tr>
+</table>
+
+**Returns**
+
+`void`
+
+**Example**
+``` C
+int array[4] = {'1', '2', '3', '4'};
+
+LIST_PTR list = Array_To_List(array);
+
+List_Remove(list, 1);     //Result = list->array = {'1', '3', '4'}
+```
+
+***
+
+### List_RemoveAt
+
+Removes the first element from the list that matches value.
+
+**Prototypes/Overloads**
+*	List_Remove(list, value)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>value</td>
+<td>Any</td>
+<td>No</td>
+<td>The value to remove from the list.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True or false depending if a value was removed.
+
+**Example**
+``` C
+int array[4] = {'1', '2', '3', '4'};
+
+LIST_PTR list = Array_To_List(array);
+
+bool removed = List_Remove(list, '2');     //Result = true | list->array = {'1', '3', '4'}
+
+removed  = List_Remove(list, 1);           //Result = false | list->array = {'1', '3', '4'}
+```
+
+***
+
+### List_RemoveAll
+
+Removes all elements from the list that matches the value.
+
+**Prototypes/Overloads**
+*	List_RemoveAll(list, value)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>value</td>
+<td>Any</td>
+<td>No</td>
+<td>The value used to determine what elements to remove from "list."</td>
+</tr>
+</table>
+
+**Returns**
+
+`uint32_t`
+
+A count of how many elements were removed.
+
+**Example**
+``` C
+int array[8] = {'1', '2', '3', '4', '1', '2', '3', '4'};
+
+LIST_PTR list = Array_To_List(array);
+
+uint32_t removed = List_RemoveAll(list, '3');     //Result = 2 | list->array = {'1', '2', '4', '1', '2', '4'}
+```
+
+***
+
+### List_RemoveMatch
+
+Removes the first element in the list, that satisfies the predicate's condition.
+
+**Prototypes/Overloads**
+*	List_RemoveMatch(list, predicate)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE, used to check if an element satisfies a condition.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True or false depending on if an item was matched and removed.
+
+**Example**
+``` C
+
+bool predicate(const ELEMENT_PTR element)
+{
+	return *(int*)element % 2 == 1;
+}
+
+int array[8] = {'1', '2', '3', '4', '1', '2', '3', '4'};
+
+LIST_PTR list = Array_To_List(array);
+
+bool removed = List_RemoveMatch(list, predicate);     //Result = true | list->array = {'2', '3', '4', '1', '2', '3', '4'}
+```
+
+***
+
+### List_RemoveAllMatching
+
+Removes all elements in the list that satisfies the predicate's condition.
+
+**Prototypes/Overloads**
+*	List_RemoveAllMatching(list, predicate)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE, used to check if an element satisfies a condition.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True or false depending on if an item was matched and removed.
+
+**Example**
+``` C
+
+bool predicate(const ELEMENT_PTR element)
+{
+	return *(int*)element % 2 == 1;
+}
+
+int array[8] = {'1', '2', '3', '4', '1', '2', '3', '4'};
+
+LIST_PTR list = Array_To_List(array);
+
+uint32_t removed = List_RemoveAllMatching(list, predicate);     //Result = 4 | list->array = {'2', '4', '2', '4'}
+```
+
+***
+
+### List_RemoveMatch_Vargs
+
+Removes the first element in the list, that satisfies the predicate's condition.
+
+**Prototypes/Overloads**
+*	List_RemoveMatch_Vargs(list, predicate, arg_count, ap)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE_ARGS</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>ap</td>
+<td>va_list</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True or false depending on if an item was matched and removed.
+
+**Example**
+``` C
+bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
+{
+	return *((int*)value) % va_arg(ap, int) == va_arg(ap, int);
+}
+
+
+bool example(LIST_PTR  list, int arg_count, ...)
+{
+	va_list ap;
+	va_start(ap, arg_count);
+	return List_RemoveMatch_Vargs(list, predicate_args, arg_count, ap);	
+}
+
+void main()
+{
+        uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        LIST_PTR list = new_List(sizeof(uint32_t));
+	bool removed = example(list, 2, 3, 0); //Result = true | list->array = {1, 2, 4, 5, 6, 7, 8, 9, 10}
+}
+
+```
+
+***
+
+### List_RemoveAllMatching_Vargs
+
+Removes all elements in the list that satisfies the predicate's condition.
+
+**Prototypes/Overloads**
+*	List_RemoveAllMatching_Vargs(list, predicate, arg_count, ap)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE_ARGS</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>ap</td>
+<td>va_list</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+</table>
+
+**Returns**
+
+`uint32_t`
+
+Count of how many elements were removed from the list.
+
+**Example**
+``` C
+bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
+{
+	return *((int*)value) % va_arg(ap, int) == va_arg(ap, int);
+}
+
+
+bool example(LIST_PTR  list, int arg_count, ...)
+{
+	va_list ap;
+	va_start(ap, arg_count);
+	return List_RemoveAllMatching_Vargs(list, predicate_args, arg_count, ap);	
+}
+
+void main()
+{
+        uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        LIST_PTR list = new_List(sizeof(uint32_t));
+	uint32_t removed = example(list, 2, 3, 1); //Result = 4 | list->array = {2, 3, 5, 6, 8, 9}
+}
+
+```
+
+***
+
+### List_RemoveMatch_Args
+
+Removes the first element in the list, that satisfies the predicate's condition.
+
+**Prototypes/Overloads**
+*	List_RemoveMatch_Args(list, predicate, arg_count, ...)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE_ARGS</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>...</td>
+<td>Variadic</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True or false depending on if an item was matched and removed.
+
+**Example**
+``` C
+bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
+{
+	return *((int*)value) % va_arg(ap, int) == va_arg(ap, int);
+}
+
+
+void main()
+{
+        uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        LIST_PTR list = new_List(sizeof(uint32_t));
+	bool removed = List_RemoveMatch_Vargs(list, predicate_args, 2, 3, 0); //Result = true | list->array = {1, 2, 4, 5, 6, 7, 8, 9, 10}
+}
+
+```
+
+***
+
+### List_RemoveAllMatching_Args
+
+Removes all elements in the list that satisfies the predicate's condition.
+
+**Prototypes/Overloads**
+*	List_RemoveAllMatching_Args(list, predicate, arg_count, ...)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE_ARGS</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE_ARGS, used to check if an element satisfies a condition.</td>
+</tr>
+<tr>
+<td>arg_count</td>
+<td>int</td>
+<td>No</td>
+<td>How many variadic arguments have been passed.</td>
+</tr>
+<tr>
+<td>...</td>
+<td>Variadic</td>
+<td>No</td>
+<td>The variadic arguments.</td>
+</tr>
+</table>
+
+**Returns**
+
+`uint32_t`
+
+Count of how many elements were removed from the list.
+
+**Example**
+``` C
+bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
+{
+	return *((int*)value) % va_arg(ap, int) == va_arg(ap, int);
+}
+
+void main()
+{
+        uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        LIST_PTR list = new_List(sizeof(uint32_t));
+	uint32_t removed =  List_RemoveAllMatching_Vargs(list, predicate_args, 2, 3, 1); //Result = 4 | list->array = {2, 3, 5, 6, 8, 9}
+}
+
+```
+
+***
+
+### List_Reverse
+
+Reverse the list's elements in memory.
+
+**Prototypes/Overloads**
+*	List_Reverse(list)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+</table>
+
+**Returns**
+
+`void`
+
+
+**Example**
+``` C
+int array[4] = {1, 2, 3, 4};
+LIST_PTR list = Array_To_List(array);
+
+List_Reverse(list);
+
+/*list->array = {4, 3, 2, 1}
+
+
+```
+
+***
+
+### List_ConvertTo
+
+Casts all values in a list, and returns a new list containing all the cast values.
+
+**Prototypes/Overloads**
+*	List_ConvertTo(list, oldType, newType)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>oldType</td>
+<td>enum  type_sized_t</td>
+<td>No</td>
+<td>The current type of elements in the list.</td>
+</tr>
+<tr>
+<td>newType</td>
+<td>enum type_sized_t</td>
+<td>No</td>
+<td>The type to cast the elements to.</td>
+</tr>
+</table>
+
+**Returns**
+
+`LIST_PTR`
+
+A new list containing the converted values.
+
+**Example**
+``` C
+
+float array[4] = {-1.5f, 2.5f, 3.5f, -4.5f};
+LIST_PTR list = Array_To_List(array);
+
+LIST_PTR castList= List_ConvertTo(list, TYPE_SIZED_FLOAT, TYPE_SIZED_I32);
+
+/*castList->array = {-1, 2, 3, -4};
+
+```
+
+## DMA Macros
+
+### Array_DMA_CopyTo_List
+
+Initializes a list, and copies an already existing array to the list via DMA.
+
+**Prototypes/Overloads**
+*	Array_DMA_CopyTo_List(array)
+*	Array_DMA_CopyTo_List(array, length)
+*	Array_DMA_CopyTo_List(array, length, populated_length)
+*	Array_DMA_CopyTo_List(array, length, populated_length, elem_size)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>array</td>
+<td>ARRAY_PTR</td>
+<td>No</td>
+<td>Pointer to the start of the array.</td>
+</tr>
+<tr>
+<td>length</td>
+<td>length_t</td>
+<td>Yes</td>
+<td>The length of the array.</td>
+</tr>
+<tr>
+<td>populated_length</td>
+<td>length_t</td>
+<td>Yes</td>
+<td>The amount of elements currently in the array.</td>
+</tr>
+<tr>
+<td>elem_size</td>
+<td>element_size_t</td>
+<td>Yes</td>
+<td>The size of a single element in the array. *Required if passing a pointer whos type does not represent the internal values. (ARRAY_PTR, void*)</td>
+</tr>
+</table>
+
+**Returns**
+
+`LIST_PTR(list_t*)`	
+
+A pointer to the newly allocated list.
+
+**Example**
+``` C
+int length = GENETICC_DMA_MIN_TRANSACTION_COUNT;
+int array[length];
+
+for(int i = 0; i < length ; i++)
+{
+	array[i] = i;
+}
+
+//Create a list from the array, with a capacity of 10, and a Count of 5.
+LIST_PTR list = Array_DMA_CopyTo_List(&array); 
+
+/*Do other stuff*/
+
+
+//Wait for DMA transfer to finish.
+while(List_Contains(&active_dma_lists, CAST_STRUCT &list));
+
+```
+
+**Remarks**
 
 ***
 
