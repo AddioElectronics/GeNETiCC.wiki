@@ -173,7 +173,7 @@ geneticc_dma_subtransfer_t* geneticc_dma_create_subtransfer(ARRAY_PTR dest, ARRA
 
 **Returns**
 
-`[geneticc_dma_subtransfer_t*](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/DMA#geneticc_dma_subtransfer_t)`	
+`geneticc_dma_subtransfer_t*`	
 
 Pointer to the sub-transfer.
 
