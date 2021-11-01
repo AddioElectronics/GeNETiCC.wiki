@@ -579,7 +579,7 @@ List_Array(list)[0] = 1;        //So instead we can use List_Array(list) | list-
 
 ```
 
-### Remarks
+**Remarks**
 
 List_Array allows you to set a specific index in the array using [].
 
@@ -633,14 +633,6 @@ List_AdjustTail(list, 2, true);    //List->array = {0, 0, 3, 4, 5}
 char* element = List_Get(list, 0); //Returns pointer to index 0, which is the 3.
 
 ```
-
-### Remarks
-
-`Positive value will remove values, negative will add values.`
-
-~~`Nothing will happen if the tail will be less than zero, or greater than the head.`~~
-
-`An error state will be reached if the tail is less than zero, or greater than the head`
 
 ***
 
@@ -701,14 +693,6 @@ List_AdjustTail(list, 2, true);    //List->array = {0, 0, 3, 4, 5}
 char value = List_Get_Std(list, 0, value); //Returns 3. *Value is passed as the third argument to get the type to cast to.
 
 ```
-
-### Remarks
-
-`Positive value will remove values, negative will add values.`
-
-~~`Nothing will happen if the tail will be less than zero, or greater than the head.`~~
-
-`An error state will be reached if the tail is less than zero, or greater than the head`
 
 ***
 
@@ -833,17 +817,6 @@ List_Val(list, 0, 2);
 char getV = *(char*)List_Val(list, 2);   //Result = 0
 
 ```
-
-***
-
-### Remarks
-
-`Positive value will remove values, negative will add values.`
-
-~~`Nothing will happen if the tail will be less than zero, or greater than the head.`~~
-
-`An error state will be reached if the tail is less than zero, or greater than the head`
-
 
 ***
 
@@ -1270,7 +1243,7 @@ List_AdjustHead(list, 4);        //ERROR, out of range
 
 ```
 
-### Remarks
+**Remarks**
 
 `Positive value will add values, negative will remove values.`
 
@@ -1345,7 +1318,7 @@ List_AdjustTail(list, -5);       //ERROR, out of range
 
 ```
 
-### Remarks
+**Remarks**
 
 `Positive value will remove values, negative will add values.`
 
