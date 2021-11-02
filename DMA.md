@@ -127,6 +127,7 @@ Below `GENETICC_DMA_MIN_TRANSACTION_COUNT` you may have noticed `GENETICC_DMA_SY
 ## Configuring your project
 
 ### Atmel Studio
+<a name="configuring_project_atmel_studio"/>
 
 #### `Coming Soon`
 
