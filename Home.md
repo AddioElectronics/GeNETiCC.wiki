@@ -6,13 +6,15 @@ GeNETiCC is a C library, which includes a collection of macros, functions and ty
 
 ## Table of Contents
 
-* [Reference API](#Reference API)
+* [Reference API](#reference_api)
 
 * [Guides](#Guides)
 
 * [Data Types](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/Types)
 
 ## Reference API
+
+<a name="reference_api"/>
 
 * [Array](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/API-Array)
 
@@ -23,5 +25,6 @@ GeNETiCC is a C library, which includes a collection of macros, functions and ty
 * [DMA](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/API-DMA)
 
 ## Guides
-
-[Configuring DMA for a new system](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/DMA)
+* [DMA Initialization](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/DMA#Initialization)
+* [Configuring Atmel Start Project for DMA](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/DMA#configuring_project_atmel_studio)
+* [Configuring DMA for a new system](https://github.com/AddioElectronics/Generic-Array-C-gcc/wiki/DMA#configuring_a_new_system)
