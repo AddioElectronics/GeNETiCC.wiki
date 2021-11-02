@@ -124,14 +124,10 @@ The transaction count is calculated by taking the transaction size (in bytes), a
 
 Below `GENETICC_DMA_MIN_TRANSACTION_COUNT` you may have noticed `GENETICC_DMA_SYNC_MIN_TRANSACTION_COUNT.` You can force all non DMA Macros/Functions to use DMA synchronously. In most cases DMA is slower than CPU transfers, so synchronous operation is not recommended, but is still available for the rare cases DMA is faster. To force synchronous DMA, set `GENETICC_FORCE_SYNCHRONOUS_DMA` which is located in "geneticc/geneticc_memory.h"  to `true.`
 
-
-
-## Configuring a current System
-
-### Atmel Start (ARM)
-
 ## Configuring a new System
 <a name="configuring_a_new_system"/>
+
+#### `Coming Soon`
 
 ## Types
 
