@@ -108,6 +108,29 @@
 
 `GENETICC_USE_DMA in "geneticc_config.h must be set to true to have DMA Macros/Functions available to you`
 
+* [Array_DMA_CopyTo_List](#Array_DMA_CopyTo_List)
+* [Array_DMA_Copy_Init_List](#Array_DMA_Copy_Init_List)
+* [List_DMA_GetRange](#List_DMA_GetRange)
+* [List_DMA_InsertRange](#List_DMA_InsertRange)
+* [List_DMA_InsertList](#List_DMA_InsertList)
+* [List_DMA_Insert](#List_DMA_Insert)
+* [List_DMA_AddRange](#List_DMA_AddRange)
+* [List_DMA_AddList](#List_DMA_AddList)
+* [List_DMA_Add](#List_DMA_Add)
+* [List_DMA_PrependRange](#List_DMA_PrependRange)
+* [List_DMA_PrependList](#List_DMA_PrependList)
+* [List_DMA_Prepend](#List_DMA_Prepend)
+* [List_DMA_RemoveRange](#List_DMA_RemoveRange)
+* [List_DMA_RemoveAt](#List_DMA_RemoveAt)
+* [List_DMA_Remove](#List_DMA_Remove)
+* [List_DMA_RemoveAll](#List_DMA_RemoveAll)
+* [List_DMA_RemoveMatch](#List_DMA_RemoveMatch)
+* [List_DMA_RemoveAllMatching](#List_DMA_RemoveAllMatching)
+* [List_DMA_RemoveMatch_Vargs](#List_DMA_RemoveMatch_Vargs)
+* [List_DMA_RemoveAllMatching_Vargs](#List_DMA_RemoveAllMatching_Vargs)
+* [List_DMA_RemoveMatch_Args](#List_DMA_RemoveMatch_Args)
+* [List_DMA_RemoveAllMatching_Args](#List_DMA_RemoveAllMatching_Args)
+
 **Internal Macros**
 
 `All Internal Macros can be located in "geneticc/list/internal/geneticc_list_internal_macros.h`
