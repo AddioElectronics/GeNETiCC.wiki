@@ -1,4 +1,4 @@
-# Array
+# Contents
 **Macros**
 * [Array_Contains](#Array_Contains)
 * [Array_Exists](#Array_Exists)
@@ -11,18 +11,18 @@
 * [Array_Min_Val](#Array_Min_Val)
 * [Array_Sum](#Array_Sum)
 * [Array_Average](#Array_Average)
-* [Array_Select](#Array_Select)
-* [Array_SelectPointer](#Array_SelectPointer)
-* [Array_SelectArgs](#Array_SelectArgs)
-* [Array_SelectVargs](#Array_SelectVargs)
-* [Array_SelectPointerArgs](#Array_SelectPointerArgs)
-* [Array_SelectPointerVargs](#Array_SelectPointerVargs)
+* [Array_FindIndex](#Array_FindIndex)
+* [Array_Find](#Array_Find)
+* [Array_FindIndexArgs](#Array_FindIndexArgs)
+* [Array_FindIndexVargs](#Array_FindIndexVargs)
+* [Array_FindArgs](#Array_FindArgs)
+* [Array_FindVargs](#Array_FindVargs)
 
 **Unsafe Macros**
 
 `Unsafe macros use malloc internally, and when you are done using, the array must be freed.`
 
-* [Array_SelectMany](#Array_SelectMany)
+* [Array_FindAll](#Array_FindAll)
 * [Array_InsertRange](#Array_InsertRange)
 * [Array_Insert](#Array_Insert)
 * [Array_AddRange](#Array_AddRange)
@@ -698,14 +698,14 @@ average= Array_Average(array, 3, 5);		//Result = 3
 
 ***
 
-### Array_Select
+### Array_FindIndex
 
 Retrieves the index to the first value in the array that matches the predicate.
 
 **Overloads**
-*	Array_Select(array, predicate)
-*	Array_Select(array, predicate, length)
-*	Array_Select(array, predicate, length, start)
+*	Array_FindIndex(array, predicate)
+*	Array_FindIndex(array, predicate, length)
+*	Array_FindIndex(array, predicate, length, start)
 
 **Parameters**
 
@@ -757,21 +757,21 @@ bool predicate(const uint8_t* value)
 }
 
 uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-int index = Array_Select(array, predicate);			//Result = 5
-int index = Array_Select(array, predicate, 5);			//Result = -1
-int index = Array_Select(array, predicate, 4, 6);		//Result = 6
+int index = Array_FindIndex(array, predicate);			//Result = 5
+int index = Array_FindIndex(array, predicate, 5);			//Result = -1
+int index = Array_FindIndex(array, predicate, 4, 6);		//Result = 6
 ```
 
 ***
 
-### Array_SelectPointer
+### Array_Find
 
 Retrieves a pointer to the first value in the array that matches the predicate.
 
 **Overloads**
-*	Array_SelectPointer(array, predicate)
-*	Array_SelectPointer(array, predicate, length)
-*	Array_SelectPointer(array, predicate, length, start)
+*	Array_Find(array, predicate)
+*	Array_Find(array, predicate, length)
+*	Array_Find(array, predicate, length, start)
 
 **Parameters**
 
@@ -823,19 +823,19 @@ bool predicate(const uint8_t* value)
 }
 
 int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-int* addr = Array_SelectPointer(array, predicate);			//Result = (Pointer to index 5)
-int* addr = Array_SelectPointer(array, predicate, 5);			//Result = NULL
-int* addr = Array_SelectPointer(array, predicate, 4, 6);		//Result = (Pointer to index 6)
+int* addr = Array_Find(array, predicate);			//Result = (Pointer to index 5)
+int* addr = Array_Find(array, predicate, 5);			//Result = NULL
+int* addr = Array_Find(array, predicate, 4, 6);		//Result = (Pointer to index 6)
 ```
 
 ***
 
-### Array_SelectArgs
+### Array_FindIndexArgs
 
 Retrieves the index to the first value in the array that matches the predicate.
 
 **Overloads**
-*	Array_SelectArgs(array, predicate, length, arg_count, ...)
+*	Array_FindIndexArgs(array, predicate, length, arg_count, ...)
 
 **Parameters**
 
@@ -893,20 +893,20 @@ bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 }
 
 uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-int index = Array_SelectArgs(array, predicate_args, 10, 2, 3, 4);	//Result = 6
+int index = Array_FindIndexArgs(array, predicate_args, 10, 2, 3, 4);	//Result = 6
 
 ```
 
 ***
 
-### Array_SelectVargs
+### Array_FindIndexVargs
 
 Retrieves the index to the first value in the array that matches the predicate.
 
 **Overloads**
-*	Array_SelectVargs(array, predicate, arg_count, ap)
-*	Array_SelectVargs(array, predicate, arg_count, ap, length)
-*	Array_SelectVargs(array, predicate, arg_count, ap, length, start)
+*	Array_FindIndexVargs(array, predicate, arg_count, ap)
+*	Array_FindIndexVargs(array, predicate, arg_count, ap, length)
+*	Array_FindIndexVargs(array, predicate, arg_count, ap, length, start)
 
 **Parameters**
 
@@ -976,7 +976,7 @@ int example(int arg_count, ...)
 	va_start(ap, arg_count);
 	
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-	return Array_SelectVargs(array, predicate_args, arg_count, ap);	
+	return Array_FindIndexVargs(array, predicate_args, arg_count, ap);	
 }
 
 void main()
@@ -989,12 +989,12 @@ void main()
 
 ***
 
-### Array_SelectPointerArgs
+### Array_FindArgs
 
 Retrieves a pointer to the first value in the array that matches the predicate.
 
 **Overloads**
-*	Array_SelectPointerArgs(array, predicate, length, arg_count, ...)
+*	Array_FindArgs(array, predicate, length, arg_count, ...)
 
 **Parameters**
 
@@ -1052,18 +1052,18 @@ bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 }
 
 int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-int* addr = Array_SelectPointerArgs(array, predicate, 10, 2, 3, 4);	//Result = (Pointer to index 6)
+int* addr = Array_FindArgs(array, predicate, 10, 2, 3, 4);	//Result = (Pointer to index 6)
 
 ```
 
 ***
 
-### Array_SelectPointerVargs
+### Array_FindVargs
 
 Retrieves a pointer to the first value in the array that matches the predicate.
 
 **Overloads**
-*	Array_SelectPointerVargs(array, predicate, arg_count, ap)
+*	Array_FindVargs(array, predicate, arg_count, ap)
 
 **Parameters**
 
@@ -1133,7 +1133,7 @@ int* example(int arg_count, ...)
 	va_start(ap, arg_count);
 	
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-	return Array_SelectVargs(array, predicate_args, arg_count, ap);	
+	return Array_FindIndexVargs(array, predicate_args, arg_count, ap);	
 }
 
 void main()
@@ -1144,14 +1144,14 @@ void main()
 
 ## Unsafe Macros
 
-### Array_SelectMany
+### Array_FindAll
 
 Retrieves an array of pointers to the elements that match the conditions defined by the specified predicate.
 
 **Overloads**
-*	Array_SelectMany(array, predicate, out_count)
-*	Array_SelectMany(array, predicate, length, out_count)
-*	Array_SelectMany(array, predicate, length, start, out_count)
+*	Array_FindAll(array, predicate, out_count)
+*	Array_FindAll(array, predicate, length, out_count)
+*	Array_FindAll(array, predicate, length, start, out_count)
 
 **Parameters**
 
@@ -1210,7 +1210,7 @@ bool predicate(const uint8_t* value)
 
 uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 unsigned int matchCount;
-ARRAY_PTR* matches = Array_SelectMany(array, predicate, &matchCount);	//Result = array holding 5 pointers from array[5] to array[9], matchCount = 5
+ARRAY_PTR* matches = Array_FindAll(array, predicate, &matchCount);	//Result = array holding 5 pointers from array[5] to array[9], matchCount = 5
 ```
 
 ***
