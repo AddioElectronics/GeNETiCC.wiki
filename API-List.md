@@ -10,6 +10,7 @@
 * [Array_CopyTo_List](#Array_CopyTo_List)
 * [Array_Init_List](#Array_Init_List)
 * [Array_CopyInit_List](#Array_CopyInit_List)
+* [List_ToArray](#List_ToArray)
 * [List_Delete](#List_Delete)
 
 **Get/Set Macros**
@@ -545,6 +546,50 @@ length_t count = List_Count(list);                            //Returns 5
 size_t size= List_Size(list);                                 //Returns 20
 
 //list->array != &array
+
+```
+
+***
+
+### List_ToArray
+
+Allocates a new array and copies the elements from the list.
+
+
+**Prototypes/Overloads**
+*	List_ToArray(list)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+</table>
+
+**Returns**
+
+`ARRAY_PTR`
+
+**Example**
+``` C
+char array[5] = {1, 2, 3, 4, 5};
+
+LIST_PTR list = Array_CopyTo_List(&array);
+
+List_Remove(list, 1); //Result = {..., 2, 3, 4, 5}
+
+//Allocates an array that can fit all the list's elements, discarding the unpopulated elements.
+char array = List_ToArray(list); //Result = {2, 3, 4, 5}
 
 ```
 
