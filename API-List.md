@@ -70,14 +70,14 @@
 
 `Unsafe macros use malloc internally`
 
+* [List_FindAllIndexes](#List_FindAllIndexes)
 * [List_FindAll](#List_FindAll)
-* [List_FindAllPointers](#List_FindAllPointers)
 * [List_FindAllValues](#List_FindAllValues)
+* [List_FindAllIndexesArgs](#List_FindAllIndexesArgs)
 * [List_FindAllArgs](#List_FindAllArgs)
-* [List_FindAllPointersArgs](#List_FindAllPointersArgs)
 * [List_FindAllValuesArgs](#List_FindAllValuesArgs)
+* [List_FindAllIndexesVargs](#List_FindAllIndexesVargs)
 * [List_FindAllVargs](#List_FindAllVargs)
-* [List_FindAllPointersVargs](#List_FindAllPointersVargs)
 * [List_FindAllValuesVargs](#List_FindAllValuesVargs)
 * [List_GetRange](#List_GetRange)
 * [List_InsertRange](#List_InsertRange)
@@ -2721,16 +2721,16 @@ void main()
 
 `Unsafe macros use malloc internally, and when you are done using, the array must be freed.`
 
-### List_FindAll
+### List_FindAllIndexes
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, its index will be added to a list and returned.
 
 
 **Prototypes/Overloads**
-*	List_FindAll(list, predicate)
-*	List_FindAll(list, predicate, index)
-*	List_FindAll(list, predicate, index, length)
+*	List_FindAllIndexes(list, predicate)
+*	List_FindAllIndexes(list, predicate, index)
+*	List_FindAllIndexes(list, predicate, index, length)
 
 **Parameters**
 
@@ -2796,7 +2796,7 @@ int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
 LIST_PTR list = Array_To_List(array);
 
-LIST_PTR indexes = List_FindAll(list, predicate); //Result = A list containing indexes to all the elements that satisfied the predicate.
+LIST_PTR indexes = List_FindAllIndexes(list, predicate); //Result = A list containing indexes to all the elements that satisfied the predicate.
 
 index_t* aligned = indexes->array;
 
@@ -2809,16 +2809,16 @@ for(int i = 0; i < List_Count(indexes ); i++)
 
 ***
 
-### List_FindAllPointers
+### List_FindAll
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, will have a pointer to them added to a list that will be returned.
 
 
 **Prototypes/Overloads**
-*	List_FindAllPointers(list, predicate)
-*	List_FindAllPointers(list, predicate, index)
-*	List_FindAllPointers(list, predicate, index, length)
+*	List_FindAll(list, predicate)
+*	List_FindAll(list, predicate, index)
+*	List_FindAll(list, predicate, index, length)
 
 **Parameters**
 
@@ -2884,7 +2884,7 @@ int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
 LIST_PTR list = Array_To_List(array);
 
-LIST_PTR pointers = List_FindAll(list, predicate); //Result = A list containing pointers to all the elements that satisfied the predicate.
+LIST_PTR pointers = List_FindAllIndexes(list, predicate); //Result = A list containing pointers to all the elements that satisfied the predicate.
 
 int** aligned = pointers->array;
 
@@ -2972,7 +2972,7 @@ int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
 LIST_PTR list = Array_To_List(array);
 
-LIST_PTR values = List_FindAll(list, predicate); //Result = A list containing copies of the values that satisfied the predicate.
+LIST_PTR values = List_FindAllIndexes(list, predicate); //Result = A list containing copies of the values that satisfied the predicate.
 
 int* aligned = values->array;
 
@@ -2985,14 +2985,14 @@ for(int i = 0; i < List_Count(values ); i++)
 
 ***
 
-### List_FindAllArgs
+### List_FindAllIndexesArgs
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, its index will be added to a list and returned.
 
 
 **Prototypes/Overloads**
-*	List_FindAllArgs(list, predicate, arg_count, ...)
+*	List_FindAllIndexesArgs(list, predicate, arg_count, ...)
 
 **Parameters**
 
@@ -3045,7 +3045,7 @@ bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 
 void main()
 {
-	index_t* indexes = List_FindAllArgs(list, predicate_args, 2, 3, 6);	
+	index_t* indexes = List_FindAllIndexesArgs(list, predicate_args, 2, 3, 6);	
 
 	if(index != NULL)
 	{
@@ -3060,14 +3060,14 @@ void main()
 
 ***
 
-### List_FindAllPointersArgs
+### List_FindAllArgs
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, will have a pointer to them added to a list that will be returned.
 
 
 **Prototypes/Overloads**
-*	List_FindAllPointersArgs(list, predicate, arg_count, ...)
+*	List_FindAllArgs(list, predicate, arg_count, ...)
 
 **Parameters**
 
@@ -3120,7 +3120,7 @@ bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 
 void main()
 {
-	int** pointers = List_FindAllArgs(list, predicate_args, 2, 3, 6);
+	int** pointers = List_FindAllIndexesArgs(list, predicate_args, 2, 3, 6);
 
 	if(index != NULL)
 	{
@@ -3195,7 +3195,7 @@ bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 
 void main()
 {
-	int* values = List_FindAllArgs(list, predicate_args, 2, , 3, 6);	
+	int* values = List_FindAllIndexesArgs(list, predicate_args, 2, , 3, 6);	
 
 	if(values != NULL)
 	{
@@ -3207,14 +3207,14 @@ void main()
 
 ***
 
-### List_FindAllVargs
+### List_FindAllIndexesVargs
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, its index will be added to a list and returned.
 
 
 **Prototypes/Overloads**
-*	List_FindAllVargs(list, predicate, arg_count, ...)
+*	List_FindAllIndexesVargs(list, predicate, arg_count, ...)
 
 **Parameters**
 
@@ -3274,7 +3274,7 @@ LIST_PTR example(int arg_count, ...)
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
         LIST_PTR list = new_List(sizeof(uint32_t));
 
-	LIST_PTR matches = List_FindAllArgs(list, predicate_args, arg_count, ap);	
+	LIST_PTR matches = List_FindAllIndexesArgs(list, predicate_args, arg_count, ap);	
 
 	List_Delete(list);
 
@@ -3298,14 +3298,14 @@ void main()
 
 ***
 
-### List_FindAllPointersVargs
+### List_FindAllVargs
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, will have a pointer to them added to a list that will be returned.
 
 
 **Prototypes/Overloads**
-*	List_FindAllPointersVargs(list, predicate, arg_count, ...)
+*	List_FindAllVargs(list, predicate, arg_count, ...)
 
 **Parameters**
 
@@ -3365,7 +3365,7 @@ LIST_PTR example(int arg_count, ...)
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
         LIST_PTR list = new_List(sizeof(uint32_t));
 
-	LIST_PTR matches = List_FindAllArgs(list, predicate_args, arg_count, ap);	
+	LIST_PTR matches = List_FindAllIndexesArgs(list, predicate_args, arg_count, ap);	
 
 	List_Delete(list);
 
@@ -3456,7 +3456,7 @@ LIST_PTR example(int arg_count, ...)
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
         LIST_PTR list = new_List(sizeof(uint32_t));
 
-	LIST_PTR matches = List_FindAllArgs(list, predicate_args, arg_count, ap);	
+	LIST_PTR matches = List_FindAllIndexesArgs(list, predicate_args, arg_count, ap);	
 
 	List_Delete(list);
 
