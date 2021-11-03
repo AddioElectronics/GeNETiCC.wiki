@@ -1,6 +1,7 @@
 # Array
 **Macros**
 * [Array_Contains](#Array_Contains)
+* [Array_Exists](#Array_Exists)
 * [Array_IndexOf](#Array_IndexOf)
 * [Array_LastIndexOf](#Array_LastIndexOf)
 * [Array_ValueCount](#Array_ValueCount)
@@ -99,6 +100,72 @@ contains = Array_Contains(array, 5);						//Returns true		length not needed as "
 contains = Array_Contains(array, 5, sizeof(array) / sizeof(int));		//Returns true		length is optional
 contains = Array_Contains(array, 5, 4);					        //Returns false		only checks the first 4 items.
 contains = Array_Contains(array, 5, 3, 4);					//Returns true		checks from index 4, to index 7
+```
+
+***
+
+### Array_Exists
+
+Enumerates through an array checking the elements to the predicate, and returns true or false if an element satisfied the condition.
+
+**Overloads**
+*	Array_Exists(array, predicate)
+*	Array_Exists(array, predicate, length)
+*	Array_Exists(array, predicate, length, start)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>array</td>
+<td>*</td>
+<td>No</td>
+<td>Pointer to the array.</td>
+</tr>
+<tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE</td>
+<td>No</td>
+<td>A function pointer of type PREDICATE, which checks each value to its conditions.</td>
+</tr>
+<tr>
+<td>length</td>
+<td>uint32_t</td>
+<td>Yes</td>
+<td>The count of elements in the array, or the amount of values to enumerate. *Required for pointer arrays.</td>
+</tr>
+<tr>
+<td>start</td>
+<td>uint32_t</td>
+<td>Yes</td>
+<td>The index to start searching from.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`	
+
+True if an element in the array satisfied the predicate's condition, false if the predicate was unsatisfied.
+
+**Example**
+```
+bool predicate(const uint8_t* value)
+{
+	return *((int*)value) > 5;
+}
+
+uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+bool exists = Array_Exists(array, predicate);			//Result = true
+bool exists = Array_Exists(array, predicate, 5);		//Result = false
+bool exists = Array_Exists(array, predicate, 4, 6);		//Result = true
 ```
 
 ***
