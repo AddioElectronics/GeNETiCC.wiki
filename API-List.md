@@ -1,4 +1,4 @@
-## Contents
+# Contents
 
 **Initialization Macros**
 
@@ -145,7 +145,7 @@ _**Coming soon**_
 
 ***
 
-## Initialization Macros
+# Initialization Macros
 
 ### new_List
 
@@ -644,7 +644,7 @@ List_Delete(list);
 
 ***
 
-## Get/Set Macros
+# Get/Set Macros
 
 ### List_Array
 
@@ -936,7 +936,7 @@ char getV = *(char*)List_Val(list, 2);   //Result = 0
 
 ***
 
-## Size and Capacity Macros
+# Size and Capacity Macros
 
 ### List_Capacity
 
@@ -1444,7 +1444,7 @@ List_AdjustTail(list, -5);       //ERROR, out of range
 
 ***
 
-## Macros
+# Macros
 
 ### List_Contains
 
@@ -1552,14 +1552,15 @@ True if an element in the list satisfied the predicate's condition, false if the
 //Checks to see if the element is above 5.
 bool predicate(const uint8_t* value)
 {
-	return *((int*)value) > 5;
+	return *((int*)value) == 3 + 3;
 }
 
 int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
 LIST_PTR list = Array_To_List(array);
 
-bool exists = List_Exists(list, predicate);               //Returns true
+bool exists = List_Exists(list, predicate);      //Returns true
+
 ```
 
 ***
@@ -2773,7 +2774,7 @@ void main()
 
 ***
 
-## Unsafe Macros
+# Unsafe Macros
 
 `Unsafe macros use malloc internally, and when you are done using, the array must be freed.`
 
@@ -4828,7 +4829,7 @@ LIST_PTR castList= List_ConvertTo(list, TYPE_SIZED_FLOAT, TYPE_SIZED_I32);
 
 ```
 
-## DMA Macros
+# DMA Macros
 
 ### Array_DMA_CopyTo_List
 
@@ -6422,8 +6423,8 @@ geneticc_dma_wait_for_transfer(list1);
 
 ***
 
-## Internal Functions
+# Internal Functions
 
-## Internal Unsafe Functions
+# Internal Unsafe Functions
 
 **_Coming Soon_**
