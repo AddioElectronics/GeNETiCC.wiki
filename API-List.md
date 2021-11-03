@@ -44,6 +44,7 @@
 `All Macros can be located in "geneticc/list/geneticc_list.h`
 
 * [List_Contains](#List_Contains)
+* [List_Exists](#List_Exists)
 * [List_IndexOf](#List_IndexOf)
 * [List_LastIndexOf](#List_LastIndexOf)
 * [List_ValueCount](#List_ValueCount)
@@ -1504,6 +1505,61 @@ LIST_PTR list = Array_To_List(&array);
 
 bool contains = List_Contains(list, 3); //True
 
+```
+
+***
+
+### List_Exists
+
+Enumerates through all elements in the list, checking them to the predicate's conditions,
+and returning if the predicate was satisfied.
+
+
+**Prototypes/Overloads**
+*	List_Exists(list, predicate)
+
+**Parameters**
+
+<table>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Optional</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>list</td>
+<td>LIST_PTR</td>
+<td>No</td>
+<td>Pointer to the list.</td>
+</tr>
+<tr>
+<td>predicate</td>
+<td>PREDICATE</td>
+<td>No</td>
+<td>Function pointer of type PREDICATE, used to check if an element satisfies a condition.</td>
+</tr>
+</table>
+
+**Returns**
+
+`bool`
+
+True if an element in the list satisfied the predicate's condition, false if the predicate was unsatisfied.
+
+**Example**
+``` C
+//Checks to see if the element is above 5.
+bool predicate(const uint8_t* value)
+{
+	return *((int*)value) > 5;
+}
+
+int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+
+LIST_PTR list = Array_To_List(array);
+
+bool exists = List_Exists(list, predicate);               //Returns true
 ```
 
 ***
