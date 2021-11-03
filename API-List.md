@@ -44,8 +44,8 @@
 `All Macros can be located in "geneticc/list/geneticc_list.h`
 
 * [List_Contains](#List_Contains)
-* [List_IndexOf](#List_IndexOf)
-* [List_LastIndexOf](#List_LastIndexOf)
+* [List_FindIndex](#List_FindIndex)
+* [List_FindLastIndex](#List_FindLastIndex)
 * [List_ValueCount](#List_ValueCount)
 * [List_Max](#List_Max)
 * [List_Max_Val](#List_Max_Val)
@@ -56,12 +56,12 @@
 * [List_ForEach](#List_ForEach)
 * [List_All](#List_All)
 * [List_Any](#List_Any)
-* [List_Select](#List_Select)
-* [List_SelectArgs](#List_SelectArgs)
-* [List_SelectVargs](#List_SelectVargs)
-* [List_SelectPointer](#List_SelectPointer)
-* [List_SelectPointerArgs](#List_SelectPointerArgs)
-* [List_SelectPointerVargs](#List_SelectPointerVargs)
+* [List_Find](#List_Find)
+* [List_FindArgs](#List_FindArgs)
+* [List_FindVargs](#List_FindVargs)
+* [List_FindPointer](#List_FindPointer)
+* [List_FindPointerArgs](#List_FindPointerArgs)
+* [List_FindPointerVargs](#List_FindPointerVargs)
 
 
 **Unsafe Macros**
@@ -70,15 +70,15 @@
 
 `Unsafe macros use malloc internally`
 
-* [List_SelectMany](#List_SelectMany)
-* [List_SelectManyPointers](#List_SelectManyPointers)
-* [List_SelectManyValues](#List_SelectManyValues)
-* [List_SelectManyArgs](#List_SelectManyArgs)
-* [List_SelectManyPointersArgs](#List_SelectManyPointersArgs)
-* [List_SelectManyValuesArgs](#List_SelectManyValuesArgs)
-* [List_SelectManyVargs](#List_SelectManyVargs)
-* [List_SelectManyPointersVargs](#List_SelectManyPointersVargs)
-* [List_SelectManyValuesVargs](#List_SelectManyValuesVargs)
+* [List_FindMany](#List_FindMany)
+* [List_FindManyPointers](#List_FindManyPointers)
+* [List_FindManyValues](#List_FindManyValues)
+* [List_FindManyArgs](#List_FindManyArgs)
+* [List_FindManyPointersArgs](#List_FindManyPointersArgs)
+* [List_FindManyValuesArgs](#List_FindManyValuesArgs)
+* [List_FindManyVargs](#List_FindManyVargs)
+* [List_FindManyPointersVargs](#List_FindManyPointersVargs)
+* [List_FindManyValuesVargs](#List_FindManyValuesVargs)
 * [List_GetRange](#List_GetRange)
 * [List_InsertRange](#List_InsertRange)
 * [List_InsertList](#List_InsertList)
@@ -99,8 +99,10 @@
 * [List_RemoveAllMatching_Vargs](#List_RemoveAllMatching_Vargs)
 * [List_RemoveMatch_Args](#List_RemoveMatch_Args)
 * [List_RemoveAllMatching_Args](#List_RemoveAllMatching_Args)
+* [List_Sort](#List_Sort)
 * [List_Reverse](#List_Reverse)
 * [List_ConvertTo](#List_ConvertTo)
+* [List_ConvertAll](#List_ConvertAll)
 
 **DMA Macros**
 <a name="dma_macros"/>
@@ -1506,15 +1508,15 @@ bool contains = List_Contains(list, 3); //True
 
 ***
 
-### List_IndexOf
+### List_FindIndex
 
 Search an list for a specific value, and returns the first index.
 
 
 **Prototypes/Overloads**
-*	List_IndexOf(list, value)
-*	List_IndexOf(list, value,  start)
-*	List_IndexOf(list, value,  start, length)
+*	List_FindIndex(list, value)
+*	List_FindIndex(list, value,  start)
+*	List_FindIndex(list, value,  start, length)
 
 **Parameters**
 
@@ -1563,21 +1565,21 @@ char array[5] = {1, 2, 3, 4, 5};
 
 LIST_PTR list = Array_To_List(&array);
 
-int index = List_IndexOf(list, 3); //Result = 2
+int index = List_FindIndex(list, 3); //Result = 2
 
 ```
 
 ***
 
-### List_LastIndexOf
+### List_FindLastIndex
 
 Searches an list from back to front for a value, and returns the index of the first match (latest index).
 
 
 **Prototypes/Overloads**
-*	List_LastIndexOf(list, value)
-*	List_LastIndexOf(list, value, index)
-*	List_LastIndexOf(list, value, index, length)
+*	List_FindLastIndex(list, value)
+*	List_FindLastIndex(list, value, index)
+*	List_FindLastIndex(list, value, index, length)
 
 **Parameters**
 
@@ -1626,7 +1628,7 @@ uint32_t array[8] = {1, 2, 3, 4, 1, 2, 3, 4};
 
 LIST_PTR list = Array_To_List(&array);
 
-int index = List_LastIndexOf(list, 3); //Result = 5
+int index = List_FindLastIndex(list, 3); //Result = 5
 
 
 ```
@@ -2261,15 +2263,15 @@ bool allTrue2 = List_Any(list2, predicate); //Returns true
 
 ***
 
-### List_Select
+### List_Find
 
 Retrieves the index to the first value in the list that matches the predicate.
 
 
 **Prototypes/Overloads**
-*	List_Select(list, predicate)
-*	List_Select(list, predicate, index)
-*	List_Select(list, predicate, index, length)
+*	List_Find(list, predicate)
+*	List_Find(list, predicate, index)
+*	List_Find(list, predicate, index, length)
 
 **Parameters**
 
@@ -2324,21 +2326,21 @@ int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
 LIST_PTR list = Array_To_List(array);
 
-int index = List_Select(list, predicate);               //Returns 5
-int index = List_Select(list, predicate, 5);		//Result = -1
-int index = List_Select(list, predicate, 4, 6);	        //Result = 6
+int index = List_Find(list, predicate);               //Returns 5
+int index = List_Find(list, predicate, 5);		//Result = -1
+int index = List_Find(list, predicate, 4, 6);	        //Result = 6
 
 ```
 
 ***
 
-### List_SelectArgs
+### List_FindArgs
 
 Retrieves the index to the first value in the list that matches the predicate.
 
 
 **Prototypes/Overloads**
-*	List_SelectArgs(list, predicate, arg_count, ...)
+*	List_FindArgs(list, predicate, arg_count, ...)
 
 **Parameters**
 
@@ -2392,21 +2394,21 @@ bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 LIST_PTR list = Array_To_List(array);
 
-int index = List_SelectArgs(array, predicate_args, 2, 3, 4);	//Result = 6
+int index = List_FindArgs(array, predicate_args, 2, 3, 4);	//Result = 6
 
 ```
 
 ***
 
-### List_SelectVargs
+### List_FindVargs
 
 Retrieves the index to the first value in the list that matches the predicate.
 
 
 **Prototypes/Overloads**
-*	List_SelectVargs(list, predicate, arg_count, ap)
-*	List_SelectVargs(list, predicate, arg_count, ap, index)
-*	List_SelectVargs(list, predicate, arg_count, ap, index, length)
+*	List_FindVargs(list, predicate, arg_count, ap)
+*	List_FindVargs(list, predicate, arg_count, ap, index)
+*	List_FindVargs(list, predicate, arg_count, ap, index, length)
 
 **Parameters**
 
@@ -2477,7 +2479,7 @@ int example(int arg_count, ...)
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
         LIST_PTR list = new_List(sizeof(uint32_t));
 
-	return List_SelectVargs(list, predicate_args, arg_count, ap);	
+	return List_FindVargs(list, predicate_args, arg_count, ap);	
 }
 
 void main()
@@ -2489,15 +2491,15 @@ void main()
 
 ***
 
-### List_SelectPointer
+### List_FindPointer
 
 Retrieves a pointer to the first value in the list that matches the predicate.
 
 
 **Prototypes/Overloads**
-*	List_SelectPointer(list, predicate)
-*	List_SelectPointer(list, predicate, index)
-*	List_SelectPointer(list, predicate, index, length)
+*	List_FindPointer(list, predicate)
+*	List_FindPointer(list, predicate, index)
+*	List_FindPointer(list, predicate, index, length)
 
 **Parameters**
 
@@ -2552,19 +2554,19 @@ int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
 LIST_PTR list = Array_To_List(array);
 
-int* pointer = List_Select(list, predicate);               //Returns pointer to index [5] which is 6
-int* index = List_Select(list, predicate, 5);		   //Result = NULL
+int* pointer = List_Find(list, predicate);               //Returns pointer to index [5] which is 6
+int* index = List_Find(list, predicate, 5);		   //Result = NULL
 ```
 
 ***
 
-### List_SelectPointerArgs
+### List_FindPointerArgs
 
 Retrieves a pointer to the first value in the list that matches the predicate.
 
 
 **Prototypes/Overloads**
-*	List_SelectPointerArgs(list, predicate, arg_count, ...)
+*	List_FindPointerArgs(list, predicate, arg_count, ...)
 
 **Parameters**
 
@@ -2618,21 +2620,21 @@ bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 LIST_PTR list = Array_To_List(array);
 
-int* pointer = List_SelectArgs(array, predicate_args, 2, 3, 4);	//Result = pointer to index 6, which holds a 7
+int* pointer = List_FindArgs(array, predicate_args, 2, 3, 4);	//Result = pointer to index 6, which holds a 7
 
 ```
 
 ***
 
-### List_SelectPointerVargs
+### List_FindPointerVargs
 
 Retrieves a pointer to the first value in the list that matches the predicate.
 
 
 **Prototypes/Overloads**
-*	List_SelectPointerVargs(list, predicate, arg_count, ap)
-*	List_SelectPointerVargs(list, predicate, arg_count, ap, index)
-*	List_SelectPointerVargs(list, predicate, arg_count, ap, index, length)
+*	List_FindPointerVargs(list, predicate, arg_count, ap)
+*	List_FindPointerVargs(list, predicate, arg_count, ap, index)
+*	List_FindPointerVargs(list, predicate, arg_count, ap, index, length)
 
 **Parameters**
 
@@ -2703,7 +2705,7 @@ int* example(int arg_count, ...)
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
         LIST_PTR list = new_List(sizeof(uint32_t));
 
-	return List_SelectVargs(list, predicate_args, arg_count, ap);	
+	return List_FindVargs(list, predicate_args, arg_count, ap);	
 }
 
 void main()
@@ -2719,16 +2721,16 @@ void main()
 
 `Unsafe macros use malloc internally, and when you are done using, the array must be freed.`
 
-### List_SelectMany
+### List_FindMany
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, its index will be added to a list and returned.
 
 
 **Prototypes/Overloads**
-*	List_SelectMany(list, predicate)
-*	List_SelectMany(list, predicate, index)
-*	List_SelectMany(list, predicate, index, length)
+*	List_FindMany(list, predicate)
+*	List_FindMany(list, predicate, index)
+*	List_FindMany(list, predicate, index, length)
 
 **Parameters**
 
@@ -2794,7 +2796,7 @@ int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
 LIST_PTR list = Array_To_List(array);
 
-LIST_PTR indexes = List_SelectMany(list, predicate); //Result = A list containing indexes to all the elements that satisfied the predicate.
+LIST_PTR indexes = List_FindMany(list, predicate); //Result = A list containing indexes to all the elements that satisfied the predicate.
 
 index_t* aligned = indexes->array;
 
@@ -2807,16 +2809,16 @@ for(int i = 0; i < List_Count(indexes ); i++)
 
 ***
 
-### List_SelectManyPointers
+### List_FindManyPointers
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, will have a pointer to them added to a list that will be returned.
 
 
 **Prototypes/Overloads**
-*	List_SelectManyPointers(list, predicate)
-*	List_SelectManyPointers(list, predicate, index)
-*	List_SelectManyPointers(list, predicate, index, length)
+*	List_FindManyPointers(list, predicate)
+*	List_FindManyPointers(list, predicate, index)
+*	List_FindManyPointers(list, predicate, index, length)
 
 **Parameters**
 
@@ -2882,7 +2884,7 @@ int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
 LIST_PTR list = Array_To_List(array);
 
-LIST_PTR pointers = List_SelectMany(list, predicate); //Result = A list containing pointers to all the elements that satisfied the predicate.
+LIST_PTR pointers = List_FindMany(list, predicate); //Result = A list containing pointers to all the elements that satisfied the predicate.
 
 int** aligned = pointers->array;
 
@@ -2895,16 +2897,16 @@ for(int i = 0; i < List_Count(pointers); i++)
 
 ***
 
-### List_SelectManyValues
+### List_FindManyValues
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, will be added to a list and returned.
 
 
 **Prototypes/Overloads**
-*	List_SelectManyValues(list, predicate)
-*	List_SelectManyValues(list, predicate, index)
-*	List_SelectManyValues(list, predicate, index, length)
+*	List_FindManyValues(list, predicate)
+*	List_FindManyValues(list, predicate, index)
+*	List_FindManyValues(list, predicate, index, length)
 
 **Parameters**
 
@@ -2970,7 +2972,7 @@ int array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
 LIST_PTR list = Array_To_List(array);
 
-LIST_PTR values = List_SelectMany(list, predicate); //Result = A list containing copies of the values that satisfied the predicate.
+LIST_PTR values = List_FindMany(list, predicate); //Result = A list containing copies of the values that satisfied the predicate.
 
 int* aligned = values->array;
 
@@ -2983,14 +2985,14 @@ for(int i = 0; i < List_Count(values ); i++)
 
 ***
 
-### List_SelectManyArgs
+### List_FindManyArgs
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, its index will be added to a list and returned.
 
 
 **Prototypes/Overloads**
-*	List_SelectManyArgs(list, predicate, arg_count, ...)
+*	List_FindManyArgs(list, predicate, arg_count, ...)
 
 **Parameters**
 
@@ -3043,7 +3045,7 @@ bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 
 void main()
 {
-	index_t* indexes = List_SelectManyArgs(list, predicate_args, 2, 3, 6);	
+	index_t* indexes = List_FindManyArgs(list, predicate_args, 2, 3, 6);	
 
 	if(index != NULL)
 	{
@@ -3058,14 +3060,14 @@ void main()
 
 ***
 
-### List_SelectManyPointersArgs
+### List_FindManyPointersArgs
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, will have a pointer to them added to a list that will be returned.
 
 
 **Prototypes/Overloads**
-*	List_SelectManyPointersArgs(list, predicate, arg_count, ...)
+*	List_FindManyPointersArgs(list, predicate, arg_count, ...)
 
 **Parameters**
 
@@ -3118,7 +3120,7 @@ bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 
 void main()
 {
-	int** pointers = List_SelectManyArgs(list, predicate_args, 2, 3, 6);
+	int** pointers = List_FindManyArgs(list, predicate_args, 2, 3, 6);
 
 	if(index != NULL)
 	{
@@ -3133,14 +3135,14 @@ void main()
 
 ***
 
-### List_SelectManyValuesArgs
+### List_FindManyValuesArgs
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, will be added to a list and returned.
 
 
 **Prototypes/Overloads**
-*	List_SelectManyValuesArgs(list, predicate, arg_count, ...)
+*	List_FindManyValuesArgs(list, predicate, arg_count, ...)
 
 **Parameters**
 
@@ -3193,7 +3195,7 @@ bool predicate_args( const uint8_t* value, int arg_count, va_list ap)
 
 void main()
 {
-	int* values = List_SelectManyArgs(list, predicate_args, 2, , 3, 6);	
+	int* values = List_FindManyArgs(list, predicate_args, 2, , 3, 6);	
 
 	if(values != NULL)
 	{
@@ -3205,14 +3207,14 @@ void main()
 
 ***
 
-### List_SelectManyVargs
+### List_FindManyVargs
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, its index will be added to a list and returned.
 
 
 **Prototypes/Overloads**
-*	List_SelectManyVargs(list, predicate, arg_count, ...)
+*	List_FindManyVargs(list, predicate, arg_count, ...)
 
 **Parameters**
 
@@ -3272,7 +3274,7 @@ LIST_PTR example(int arg_count, ...)
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
         LIST_PTR list = new_List(sizeof(uint32_t));
 
-	LIST_PTR matches = List_SelectManyArgs(list, predicate_args, arg_count, ap);	
+	LIST_PTR matches = List_FindManyArgs(list, predicate_args, arg_count, ap);	
 
 	List_Delete(list);
 
@@ -3296,14 +3298,14 @@ void main()
 
 ***
 
-### List_SelectManyPointersVargs
+### List_FindManyPointersVargs
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, will have a pointer to them added to a list that will be returned.
 
 
 **Prototypes/Overloads**
-*	List_SelectManyPointersVargs(list, predicate, arg_count, ...)
+*	List_FindManyPointersVargs(list, predicate, arg_count, ...)
 
 **Parameters**
 
@@ -3363,7 +3365,7 @@ LIST_PTR example(int arg_count, ...)
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
         LIST_PTR list = new_List(sizeof(uint32_t));
 
-	LIST_PTR matches = List_SelectManyArgs(list, predicate_args, arg_count, ap);	
+	LIST_PTR matches = List_FindManyArgs(list, predicate_args, arg_count, ap);	
 
 	List_Delete(list);
 
@@ -3387,14 +3389,14 @@ void main()
 
 ***
 
-### List_SelectManyValuesVargs
+### List_FindManyValuesVargs
 
 Enumerates through each value in the list, and checks it against the predicate's condition.
 Every value that satisfied the condition, will be added to a list and returned.
 
 
 **Prototypes/Overloads**
-*	List_SelectManyValuesVargs(list, predicate, arg_count, ...)
+*	List_FindManyValuesVargs(list, predicate, arg_count, ...)
 
 **Parameters**
 
@@ -3454,7 +3456,7 @@ LIST_PTR example(int arg_count, ...)
 	uint32_t array[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
         LIST_PTR list = new_List(sizeof(uint32_t));
 
-	LIST_PTR matches = List_SelectManyArgs(list, predicate_args, arg_count, ap);	
+	LIST_PTR matches = List_FindManyArgs(list, predicate_args, arg_count, ap);	
 
 	List_Delete(list);
 
