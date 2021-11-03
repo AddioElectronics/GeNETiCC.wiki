@@ -40,7 +40,7 @@
 
 **Internal Unsafe Functions**
 
-## Macros (Main usage)
+# Macros (Main usage)
 
 ### Array_Contains
 
@@ -1142,7 +1142,7 @@ void main()
 }
 ```
 
-## Unsafe Macros
+# Unsafe Macros
 
 ### Array_FindAll
 
@@ -1998,6 +1998,6 @@ uint32_t array[8] = {0, 1, 2, 3, 0, 1, 2, 3};
 float* farray = Array_ConvertTo(array, TYPE_SIZED_U32, TYPE_SIZED_FLOAT);
 ```
 
-## Internal Functions
+# Internal Functions
 
 **_Coming Soon_**
